@@ -9,19 +9,20 @@ for interviews.
 It is **Claude-Code-first but degrades gracefully**: without Claude it's still a
 perfectly good static board you can open in any browser and edit by hand.
 
-<!-- Screenshot: drop a PNG at docs/screenshot.png and uncomment the next line. -->
-<!-- ![Job Search HQ](docs/screenshot.png) -->
+> **▶ Live demo: <https://miracle-aligner.github.io/job-search-hq/>** — a synthetic
+> board, regenerated daily so the schedule stays current.
 
-> **Live demo:** enable GitHub Pages for this repo — the bundled `Pages` workflow
-> publishes the synthetic board (regenerated daily so the schedule stays current).
+<!-- Screenshots: save the Board + Schedule views to docs/ and uncomment these. -->
+<!-- ![Board](docs/screenshot.png) -->
+<!-- ![Schedule](docs/screenshot-schedule.png) -->
 
 > No frameworks. No build step. No runtime dependencies — Python **stdlib only**.
 
 ## Quick start (try the demo)
 
 ```bash
-git clone <this-repo>
-cd job_search
+git clone https://github.com/Miracle-Aligner/job-search-hq.git
+cd job-search-hq
 python3 scripts/serve.py            # → http://127.0.0.1:8765/job-search-hq.html
 ```
 
