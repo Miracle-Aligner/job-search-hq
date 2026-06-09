@@ -1,0 +1,20 @@
+name: Release
+
+# Conventional commits on main drive a release PR. Merging it bumps version.txt
+# + CHANGELOG.md and tags vX.Y.Z + a GitHub Release. (release-type: simple)
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        # config + manifest are read from the repo root
+        # (release-please-config.json / .release-please-manifest.json)

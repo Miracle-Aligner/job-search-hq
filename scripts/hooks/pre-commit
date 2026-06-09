@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-commit: keep the embedded HTML block in sync and the tests green.
+#
+# Install once:  git config core.hooksPath scripts/hooks
+set -e
+
+echo "pre-commit: re-baking demo + checking for embedded-block drift…"
+python3 scripts/build.py >/dev/null
+if ! git diff --quiet -- job-search-hq.html; then
+  echo "✗ job-search-hq.html was stale — 'python3 scripts/build.py' just updated it." >&2
+  echo "  Stage the change and re-commit." >&2
+  exit 1
+fi
+
+echo "pre-commit: running tests…"
+if ! python3 -m unittest discover -s tests >/dev/null 2>&1; then
+  echo "✗ tests failed — run 'python3 -m unittest discover -s tests'." >&2
+  exit 1
+fi
+
+echo "✓ pre-commit OK"

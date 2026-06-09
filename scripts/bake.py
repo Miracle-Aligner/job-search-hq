@@ -101,6 +101,9 @@ def main(argv: list[str] | None = None) -> int:
         full = load_config(local=args.local)
         # Inject only UI-relevant config; `sources` is for the skills, not the viewer.
         cfg = {k: full[k] for k in ("app", "scoring", "platforms") if k in full}
+        version_file = ROOT / "version.txt"
+        if version_file.exists():
+            cfg["version"] = version_file.read_text().strip()
         html = CONFIG_BLOCK_RE.sub(lambda _: _render_config_block(cfg), html)
         config_injected = True
 

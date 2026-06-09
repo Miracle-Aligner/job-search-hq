@@ -38,6 +38,19 @@ python3 scripts/build.py                # validate sample + re-bake the demo vie
   `python3 scripts/validate.py data/vacancies.sample.json` pass.
 - No AI-attribution lines in commit messages.
 
+## Pre-commit hook (recommended)
+
+Install the bundled hook so commits can't drift the embedded HTML block or land
+with failing tests:
+
+```bash
+git config core.hooksPath scripts/hooks
+```
+
+On a public GitHub repo, also enable **branch protection** on `main`: require the
+`CI` check to pass and require PRs — the `release-please` flow expects merges to
+land via PR.
+
 ## Tests
 
 The suite is stdlib `unittest` under [`tests/`](tests/). Add a test when you
