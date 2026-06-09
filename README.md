@@ -9,7 +9,11 @@ for interviews.
 It is **Claude-Code-first but degrades gracefully**: without Claude it's still a
 perfectly good static board you can open in any browser and edit by hand.
 
-![Job Search HQ](docs/screenshot.png)
+<!-- Screenshot: drop a PNG at docs/screenshot.png and uncomment the next line. -->
+<!-- ![Job Search HQ](docs/screenshot.png) -->
+
+> **Live demo:** enable GitHub Pages for this repo — the bundled `Pages` workflow
+> publishes the synthetic board (regenerated daily so the schedule stays current).
 
 > No frameworks. No build step. No runtime dependencies — Python **stdlib only**.
 
