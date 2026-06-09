@@ -1,77 +1,97 @@
 # Job Search HQ
 
-A personal job-search tracker. Vacancies are scored against the candidate's
-profile, status-tracked through the pipeline, and viewed in a static HTML page.
-Three Claude Code skills + three stdlib Python scripts handle ingest, status
-sweeps and aggregator refreshes.
+**An agent-maintained job-search CRM.** One JSON file is the source of truth, a
+single self-contained HTML file is the viewer, and a handful of Claude Code
+skills do the heavy lifting — ingesting roles, scoring them against your
+profile, sweeping for dead postings, drafting cover letters, and prepping you
+for interviews.
 
-## What's here
+It is **Claude-Code-first but degrades gracefully**: without Claude it's still a
+perfectly good static board you can open in any browser and edit by hand.
 
-- **[`data/vacancies.json`](data/vacancies.json)** — source of truth (a single
-  JSON array of vacancy objects).
-- **[`job-search-hq.html`](job-search-hq.html)** — the viewer. Carries the JSON
-  baked into a `<script type="application/json">` block so `file://` opens work
-  in any browser. Regenerate with `scripts/bake.py` after editing the JSON.
-- **[`profile/candidate.md`](profile/candidate.md)** — candidate profile, used by
-  the skills for assessment.
-- **[`docs/rubric.md`](docs/rubric.md)** — scoring rubric (axes, weights, tiers).
-- **[`scripts/`](scripts/)** — `serve.py` (local auto-save server), `bake.py`,
-  `validate.py`, `score.py`.
-- **[`.claude/skills/`](.claude/skills/)** — three skills: `add-vacancy`,
-  `recheck-statuses`, `refresh-listings`.
-- **[`CLAUDE.md`](CLAUDE.md)** — orientation for Claude Code in this repo.
+![Job Search HQ](docs/screenshot.png)
 
-## Setup
+> No frameworks. No build step. No runtime dependencies — Python **stdlib only**.
 
-Stdlib only — nothing to install.
+## Quick start (try the demo)
 
 ```bash
-git clone <this>
+git clone <this-repo>
 cd job_search
-python3 scripts/validate.py     # sanity-check the JSON
+python3 scripts/serve.py            # → http://127.0.0.1:8765/job-search-hq.html
 ```
 
-### Live auto-save (recommended)
+Open the URL in any browser. Out of the box you'll see a **synthetic demo
+board** (`data/vacancies.sample.json`) — fabricated companies, no real data.
+
+Prefer zero setup? Just double-click **`job-search-hq.html`**. The data is baked
+into the file, so it renders over `file://` in any browser, read-only.
+
+## Make it yours
 
 ```bash
-python3 scripts/serve.py
-# Job Search HQ → http://127.0.0.1:8765/job-search-hq.html
+python3 scripts/init.py     # scaffold gitignored data/vacancies.json + profile from the examples
+python3 scripts/serve.py    # → http://127.0.0.1:8765/job-search-hq.html
 ```
 
-Open the URL in any browser (Safari, Firefox, Chrome). Every status change,
-note edit, or **+ Add vacancy** persists straight to `data/vacancies.json` via
-`PUT /api/vacancies`, and the HTML's embedded JSON block is re-baked on every
-write so the `file://` view stays in sync. Stop with `Ctrl-C`.
+The viewer auto-detects the server and switches into **live auto-save** mode —
+every status change, note, and "+ Add vacancy" writes straight back to
+`data/vacancies.json` (which stays gitignored).
 
-### Read-only viewing
+Or let an agent set you up: `/build-profile` (interview or parse your CV) and
+`/add-vacancy <url>`.
 
-Without the server, double-click `job-search-hq.html`. It works in any
-browser via plain `file://` — the data lives in a
-`<script type="application/json">` block at the bottom of the HTML. UI edits
-autosave to browser storage and can be exported via **💾 Save**.
+## What needs Claude (and what doesn't)
+
+| Capability | Needs |
+| --- | --- |
+| View, sort, filter, edit statuses/notes, schedule events | **Nothing** — any browser |
+| Score a role, tailor a CV, draft a cover letter, prep an interview | **Claude Code** + the bundled skills |
+| Pull fresh roles from DOU / Djinni / LinkedIn | **Claude Code** + **Claude in Chrome**, with an interactive logged-in session (Djinni & LinkedIn are auth-gated) |
+| Sweep for dead postings | **Claude Code** (mostly `WebFetch`; some auth-gated sources need Chrome) |
+
+The default sources lean toward the **Ukrainian / EU-remote AI-engineering
+market** (DOU, Djinni). All of that is configurable — see
+[`config/sources.json`](config/sources.json).
+
+## How it's built
+
+| Path | Role |
+| --- | --- |
+| [`data/vacancies.json`](data/vacancies.sample.json) | Source of truth — `{ "schemaVersion": 2, "vacancies": [ … ] }`. Real file is gitignored; the committed demo is `vacancies.sample.json`. |
+| [`job-search-hq.html`](job-search-hq.html) | The viewer. Carries the data + config baked into `<script type="application/json">` blocks so `file://` works anywhere. |
+| [`config/`](config/) | App title, scoring rubric, platforms, and sources — the knobs. `*.local.json` overrides are gitignored. |
+| [`schema/vacancy.schema.json`](schema/vacancy.schema.json) | The machine-readable data contract. `validate.py` checks against it. |
+| [`profile/`](profile/) | Your candidate profile + CVs (gitignored), read by the skills at scoring time. |
+| [`scripts/`](scripts/) | `serve.py`, `build.py` (validate + bake), `bake.py`, `validate.py`, `score.py`, `migrate.py`, `init.py`, `make_demo.py`. |
+| [`.claude/skills/`](.claude/skills/) | The Claude Code skills. |
 
 ## Operations
 
-| Task                                       | How                                                                |
-| ------------------------------------------ | ------------------------------------------------------------------ |
-| Start the auto-save server                 | `python3 scripts/serve.py [port]`  (default 8765)                  |
-| Add a vacancy                              | `/add-vacancy <url>` (or paste an aggregator URL)                  |
-| Sweep for dead postings                    | `/recheck-statuses`                                                |
-| Pull fresh roles from DOU+Djinni+LinkedIn  | `/refresh-listings`                                                |
-| Re-bake the HTML's embedded JSON           | `python3 scripts/bake.py`                                          |
-| Validate the JSON                          | `python3 scripts/validate.py`                                      |
-| Compute a score from sub-axes              | `python3 scripts/score.py compute <tech> <comp> <level> <company> <appeal>` |
-| Re-derive every tier from its score        | `python3 scripts/score.py retier`                                  |
+| Task | How |
+| --- | --- |
+| Start the live auto-save server | `python3 scripts/serve.py [port]` (default 8765) |
+| Validate + re-bake the viewer | `python3 scripts/build.py` |
+| Validate the data | `python3 scripts/validate.py [path]` |
+| Score a role from sub-axes | `python3 scripts/score.py compute <tech> <comp> <level> <company> <appeal>` |
+| Re-derive every tier from its score | `python3 scripts/score.py retier` |
+| Scaffold a fresh, empty board | `python3 scripts/init.py` |
+| Regenerate the synthetic demo | `python3 scripts/make_demo.py` |
 
-## Extending later (DB, auth, etc.)
+## Privacy
 
-The on-disk shape is the contract — both the viewer and the skills depend on it.
-All file I/O is concentrated in `scripts/`. To swap the JSON store for a DB
-later: rewrite those three scripts as a thin DAL, keep the JSON shape behind a
-serialiser, and nothing else changes. The HTML reads either a generated JSON
-file (over HTTP) or its own baked-in block (over `file://`) — both go through
-the same shape, so any backend that round-trips the schema keeps it working.
+Your real board, profile, and CVs **never enter git** — they're gitignored and
+the repo ships synthetic `*.sample` / `*.example` stand-ins. The committed
+`job-search-hq.html` and the GitHub Pages demo are always baked from the sample.
+See [SECURITY.md](SECURITY.md).
+
+## Extending later (DB, auth, …)
+
+The on-disk **shape** is the contract — both the viewer and the skills depend on
+it, not on the storage. All file I/O is concentrated in `scripts/`. To swap the
+JSON store for SQLite/Postgres later, rewrite those scripts as a thin DAL that
+round-trips the same schema; nothing else changes.
 
 ## License
 
-Personal repo, no license — copy if useful.
+[MIT](LICENSE).

@@ -1,234 +1,367 @@
-[
-  {
-    "id": "demo-001",
-    "co": "Nimbus Robotics",
-    "role": "Senior AI Engineer, Voice",
-    "url": "https://example.com/jobs/nimbus-voice-ai",
-    "platform": "DOU",
-    "status": "to_apply",
-    "statusDetail": "Open role — strong match, not yet applied.",
-    "score": 84,
-    "tier": "A",
-    "ss": { "tech": 88, "comp": 72, "level": 80, "company": 78, "appeal": 90 },
-    "salary": "est. $4–6k/mo",
-    "salNum": 5000,
-    "loc": "Remote (EU)",
-    "voice": true,
-    "isNew": true,
-    "plus": ["Voice/ASR core to the product", "Strong async-Python culture"],
-    "minus": ["Comp band not stated"],
-    "summary": "Build low-latency voice agents for warehouse robotics.",
-    "cv": {
-      "variant": "VOICE",
-      "verdict": "light",
-      "changes": [
-        { "x": "Lead with the dissertation NLP framing.", "t": "add" },
-        { "x": "Trim the RAG section to a single line.", "t": "cut" }
+{
+  "schemaVersion": 2,
+  "vacancies": [
+    {
+      "id": "demo-001",
+      "co": "Nimbus Robotics",
+      "role": "Senior AI Engineer, Voice",
+      "url": "https://example.com/jobs/nimbus-voice-ai",
+      "platform": "DOU",
+      "status": "to_apply",
+      "statusDetail": "Open role — strong match, not yet applied.",
+      "score": 84,
+      "tier": "A",
+      "ss": {
+        "tech": 88,
+        "comp": 72,
+        "level": 80,
+        "company": 78,
+        "appeal": 90
+      },
+      "salary": "est. $4–6k/mo",
+      "salNum": 5000,
+      "loc": "Remote (EU)",
+      "voice": true,
+      "isNew": true,
+      "plus": [
+        "Voice/ASR core to the product",
+        "Strong async-Python culture"
       ],
-      "snippet": {
-        "label": "Summary line",
-        "text": "Voice-AI engineer — real-time ASR/TTS pipelines, sub-300ms agent loops."
+      "minus": [
+        "Comp band not stated"
+      ],
+      "summary": "Build low-latency voice agents for warehouse robotics.",
+      "cv": {
+        "variant": "VOICE",
+        "verdict": "light",
+        "changes": [
+          {
+            "x": "Lead with the dissertation NLP framing.",
+            "t": "add"
+          },
+          {
+            "x": "Trim the RAG section to a single line.",
+            "t": "cut"
+          }
+        ],
+        "snippet": {
+          "label": "Summary line",
+          "text": "Voice-AI engineer — real-time ASR/TTS pipelines, sub-300ms agent loops."
+        }
+      },
+      "altLinks": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://example.com/linkedin/nimbus-voice",
+          "label": "Same role on LinkedIn"
+        }
+      ]
+    },
+    {
+      "id": "demo-002",
+      "co": "Globex Analytics",
+      "role": "LLM Platform Engineer",
+      "url": "https://example.com/jobs/globex-llm",
+      "platform": "Djinni",
+      "status": "applied",
+      "statusDetail": "Applied 2026-06-02 via Djinni. Awaiting recruiter reply.",
+      "score": 79,
+      "tier": "A",
+      "ss": {
+        "tech": 85,
+        "comp": 75,
+        "level": 78,
+        "company": 70,
+        "appeal": 74
+      },
+      "salary": "$5–7k/mo",
+      "salNum": 6000,
+      "loc": "Remote",
+      "plus": [
+        "Multi-provider LLM orchestration",
+        "Open-source observability stack"
+      ],
+      "minus": [
+        "Series A — runway risk"
+      ],
+      "summary": "Own the orchestration layer behind a multi-model agent product.",
+      "cv": {
+        "variant": "LLM",
+        "verdict": "asis",
+        "changes": [
+          {
+            "x": "Send as-is — the stack matches cleanly."
+          }
+        ]
       }
     },
-    "altLinks": [
-      { "platform": "LinkedIn", "url": "https://example.com/linkedin/nimbus-voice", "label": "Same role on LinkedIn" }
-    ]
-  },
-  {
-    "id": "demo-002",
-    "co": "Globex Analytics",
-    "role": "LLM Platform Engineer",
-    "url": "https://example.com/jobs/globex-llm",
-    "platform": "Djinni",
-    "status": "applied",
-    "statusDetail": "Applied 2026-06-02 via Djinni. Awaiting recruiter reply.",
-    "score": 79,
-    "tier": "A",
-    "ss": { "tech": 85, "comp": 75, "level": 78, "company": 70, "appeal": 74 },
-    "salary": "$5–7k/mo",
-    "salNum": 6000,
-    "loc": "Remote",
-    "plus": ["Multi-provider LLM orchestration", "Open-source observability stack"],
-    "minus": ["Series A — runway risk"],
-    "summary": "Own the orchestration layer behind a multi-model agent product.",
-    "cv": {
-      "variant": "LLM",
-      "verdict": "asis",
-      "changes": [{ "x": "Send as-is — the stack matches cleanly." }]
-    }
-  },
-  {
-    "id": "demo-003",
-    "co": "Initech Cloud",
-    "role": "Machine Learning Engineer",
-    "url": "https://example.com/jobs/initech-ml",
-    "platform": "LinkedIn",
-    "status": "hr_screen",
-    "statusDetail": "HR screen scheduled. Recruiter friendly; comp still TBD.",
-    "score": 71,
-    "tier": "B",
-    "ss": { "tech": 74, "comp": 68, "level": 72, "company": 72, "appeal": 66 },
-    "salary": "est. $4–5k/mo",
-    "salNum": 4500,
-    "loc": "Hybrid (Kyiv)",
-    "chat": "https://example.com/chat/initech",
-    "plus": ["Recognizable brand"],
-    "minus": ["Classic ML / ranking focus — a known gap"],
-    "events": [
-      {
-        "id": "ev-demo-003-1",
-        "kind": "interview",
-        "at": "2026-06-15T13:00",
-        "durationMin": 30,
-        "title": "HR screen",
-        "via": "Meet",
-        "meetingUrl": "https://example.com/meet/initech-hr",
-        "notes": "Recruiter call — comp expectations, timeline."
-      }
-    ]
-  },
-  {
-    "id": "demo-004",
-    "co": "Umbrella Health AI",
-    "role": "NLP Engineer",
-    "url": "https://example.com/jobs/umbrella-nlp",
-    "platform": "DOU",
-    "status": "tech_interview",
-    "statusDetail": "Passed HR. Tech interview next — system design + live coding.",
-    "score": 82,
-    "tier": "A",
-    "ss": { "tech": 86, "comp": 74, "level": 80, "company": 80, "appeal": 80 },
-    "salary": "$6–8k/mo",
-    "salNum": 7000,
-    "loc": "Remote",
-    "voice": true,
-    "plus": ["Clinical NLP — high impact", "Strong engineering brand"],
-    "minus": ["Healthcare compliance overhead"],
-    "events": [
-      {
-        "id": "ev-demo-004-1",
-        "kind": "interview",
-        "at": "2026-06-18T15:00",
-        "durationMin": 60,
-        "title": "Tech interview",
-        "via": "Zoom",
-        "meetingUrl": "https://example.com/zoom/umbrella-tech",
-        "notes": "System design: streaming ASR pipeline."
-      }
-    ],
-    "cv": {
-      "variant": "VOICE",
-      "verdict": "real",
-      "changes": [
-        { "x": "Move the clinical-NLP project to the top.", "t": "add" },
-        { "x": "Quantify the latency wins (ms, p95).", "t": "add" }
+    {
+      "id": "demo-003",
+      "co": "Initech Cloud",
+      "role": "Machine Learning Engineer",
+      "url": "https://example.com/jobs/initech-ml",
+      "platform": "LinkedIn",
+      "status": "hr_screen",
+      "statusDetail": "HR screen scheduled. Recruiter friendly; comp still TBD.",
+      "score": 71,
+      "tier": "B",
+      "ss": {
+        "tech": 74,
+        "comp": 68,
+        "level": 72,
+        "company": 72,
+        "appeal": 66
+      },
+      "salary": "est. $4–5k/mo",
+      "salNum": 4500,
+      "loc": "Hybrid (Kyiv)",
+      "chat": "https://example.com/chat/initech",
+      "plus": [
+        "Recognizable brand"
+      ],
+      "minus": [
+        "Classic ML / ranking focus — a known gap"
+      ],
+      "events": [
+        {
+          "id": "ev-demo-003-1",
+          "kind": "interview",
+          "at": "2026-06-15T13:00",
+          "durationMin": 30,
+          "title": "HR screen",
+          "via": "Meet",
+          "meetingUrl": "https://example.com/meet/initech-hr",
+          "notes": "Recruiter call — comp expectations, timeline."
+        }
       ]
+    },
+    {
+      "id": "demo-004",
+      "co": "Umbrella Health AI",
+      "role": "NLP Engineer",
+      "url": "https://example.com/jobs/umbrella-nlp",
+      "platform": "DOU",
+      "status": "tech_interview",
+      "statusDetail": "Passed HR. Tech interview next — system design + live coding.",
+      "score": 82,
+      "tier": "A",
+      "ss": {
+        "tech": 86,
+        "comp": 74,
+        "level": 80,
+        "company": 80,
+        "appeal": 80
+      },
+      "salary": "$6–8k/mo",
+      "salNum": 7000,
+      "loc": "Remote",
+      "voice": true,
+      "plus": [
+        "Clinical NLP — high impact",
+        "Strong engineering brand"
+      ],
+      "minus": [
+        "Healthcare compliance overhead"
+      ],
+      "events": [
+        {
+          "id": "ev-demo-004-1",
+          "kind": "interview",
+          "at": "2026-06-18T15:00",
+          "durationMin": 60,
+          "title": "Tech interview",
+          "via": "Zoom",
+          "meetingUrl": "https://example.com/zoom/umbrella-tech",
+          "notes": "System design: streaming ASR pipeline."
+        }
+      ],
+      "cv": {
+        "variant": "VOICE",
+        "verdict": "real",
+        "changes": [
+          {
+            "x": "Move the clinical-NLP project to the top.",
+            "t": "add"
+          },
+          {
+            "x": "Quantify the latency wins (ms, p95).",
+            "t": "add"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-005",
+      "co": "Hooli Search",
+      "role": "Senior ML Engineer, Ranking",
+      "url": "https://example.com/jobs/hooli-ranking",
+      "platform": "LinkedIn",
+      "status": "rejected",
+      "statusDetail": "Rejected after HR — wanted 5+ yrs ranking experience.",
+      "score": 58,
+      "tier": "C",
+      "ss": {
+        "tech": 55,
+        "comp": 80,
+        "level": 62,
+        "company": 85,
+        "appeal": 50
+      },
+      "salary": "$8–10k/mo",
+      "salNum": 9000,
+      "loc": "Remote (US hours)",
+      "plus": [
+        "Top brand, excellent comp"
+      ],
+      "minus": [
+        "Ranking / recsys — core gap",
+        "US time zone"
+      ]
+    },
+    {
+      "id": "demo-006",
+      "co": "Pied Piper",
+      "role": "Founding AI Engineer",
+      "url": "https://example.com/jobs/piedpiper-ai",
+      "platform": "Djinni",
+      "status": "to_apply",
+      "statusDetail": "Greenfield agent product — high interest.",
+      "score": 76,
+      "tier": "A",
+      "ss": {
+        "tech": 82,
+        "comp": 65,
+        "level": 78,
+        "company": 62,
+        "appeal": 88
+      },
+      "salary": "equity-heavy",
+      "loc": "Remote",
+      "isNew": true,
+      "plus": [
+        "Greenfield agentic product",
+        "High autonomy"
+      ],
+      "minus": [
+        "Early-stage comp risk"
+      ],
+      "summary": "Own the agent stack end-to-end for a seed-stage startup."
+    },
+    {
+      "id": "demo-007",
+      "co": "Stark Data",
+      "role": "AI Engineer (RAG)",
+      "url": "https://example.com/jobs/stark-rag",
+      "platform": "DOU",
+      "status": "to_apply",
+      "score": 73,
+      "tier": "B",
+      "ss": {
+        "tech": 80,
+        "comp": 70,
+        "level": 72,
+        "company": 68,
+        "appeal": 70
+      },
+      "salary": "est. $4–6k/mo",
+      "salNum": 5000,
+      "loc": "Remote",
+      "plus": [
+        "RAG + pgvector — direct match"
+      ],
+      "minus": [
+        "Services shop, not a product company"
+      ],
+      "cv": {
+        "variant": "LLM",
+        "verdict": "light",
+        "changes": [
+          {
+            "x": "Foreground the ChromaDB / pgvector work."
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-008",
+      "co": "Wonka Labs",
+      "role": "Conversational AI Engineer",
+      "url": "https://example.com/jobs/wonka-convai",
+      "platform": "Djinni",
+      "status": "watch",
+      "statusDetail": "Interesting, but the role opens in Q3. Watching.",
+      "score": 70,
+      "tier": "B",
+      "ss": {
+        "tech": 76,
+        "comp": 66,
+        "level": 70,
+        "company": 66,
+        "appeal": 74
+      },
+      "salary": "est. $4–5k/mo",
+      "loc": "Remote (EU)",
+      "voice": true,
+      "plus": [
+        "Voice-bot product"
+      ],
+      "minus": [
+        "Role not open yet"
+      ]
+    },
+    {
+      "id": "demo-009",
+      "co": "Cyberdyne",
+      "role": "Backend Engineer (Go)",
+      "url": "https://example.com/jobs/cyberdyne-go",
+      "platform": "LinkedIn",
+      "status": "disliked",
+      "score": 45,
+      "tier": "X",
+      "ss": {
+        "tech": 40,
+        "comp": 72,
+        "level": 60,
+        "company": 70,
+        "appeal": 35
+      },
+      "salary": "$6–8k/mo",
+      "loc": "Remote",
+      "plus": [
+        "Good comp"
+      ],
+      "minus": [
+        "Go backend — outside focus",
+        "No AI work"
+      ]
+    },
+    {
+      "id": "demo-010",
+      "co": "Acme AI",
+      "role": "LLM Evaluation Engineer",
+      "url": "https://example.com/jobs/acme-eval",
+      "platform": "DOU",
+      "status": "closed",
+      "statusDetail": "Posting removed from the board on a status recheck.",
+      "score": 81,
+      "tier": "A",
+      "ss": {
+        "tech": 88,
+        "comp": 70,
+        "level": 78,
+        "company": 72,
+        "appeal": 80
+      },
+      "salary": "est. $5–7k/mo",
+      "salNum": 6000,
+      "loc": "Remote",
+      "plus": [
+        "LLM-as-judge evaluation — perfect match"
+      ],
+      "minus": [
+        "Posting closed"
+      ],
+      "note": "Short, specific note on why this eval role fits — used as the application/cover-letter placeholder in the demo."
     }
-  },
-  {
-    "id": "demo-005",
-    "co": "Hooli Search",
-    "role": "Senior ML Engineer, Ranking",
-    "url": "https://example.com/jobs/hooli-ranking",
-    "platform": "LinkedIn",
-    "status": "rejected",
-    "statusDetail": "Rejected after HR — wanted 5+ yrs ranking experience.",
-    "score": 58,
-    "tier": "C",
-    "ss": { "tech": 55, "comp": 80, "level": 62, "company": 85, "appeal": 50 },
-    "salary": "$8–10k/mo",
-    "salNum": 9000,
-    "loc": "Remote (US hours)",
-    "plus": ["Top brand, excellent comp"],
-    "minus": ["Ranking / recsys — core gap", "US time zone"]
-  },
-  {
-    "id": "demo-006",
-    "co": "Pied Piper",
-    "role": "Founding AI Engineer",
-    "url": "https://example.com/jobs/piedpiper-ai",
-    "platform": "Djinni",
-    "status": "to_apply",
-    "statusDetail": "Greenfield agent product — high interest.",
-    "score": 76,
-    "tier": "A",
-    "ss": { "tech": 82, "comp": 65, "level": 78, "company": 62, "appeal": 88 },
-    "salary": "equity-heavy",
-    "loc": "Remote",
-    "isNew": true,
-    "plus": ["Greenfield agentic product", "High autonomy"],
-    "minus": ["Early-stage comp risk"],
-    "summary": "Own the agent stack end-to-end for a seed-stage startup."
-  },
-  {
-    "id": "demo-007",
-    "co": "Stark Data",
-    "role": "AI Engineer (RAG)",
-    "url": "https://example.com/jobs/stark-rag",
-    "platform": "DOU",
-    "status": "to_apply",
-    "score": 73,
-    "tier": "B",
-    "ss": { "tech": 80, "comp": 70, "level": 72, "company": 68, "appeal": 70 },
-    "salary": "est. $4–6k/mo",
-    "salNum": 5000,
-    "loc": "Remote",
-    "plus": ["RAG + pgvector — direct match"],
-    "minus": ["Services shop, not a product company"],
-    "cv": {
-      "variant": "LLM",
-      "verdict": "light",
-      "changes": [{ "x": "Foreground the ChromaDB / pgvector work." }]
-    }
-  },
-  {
-    "id": "demo-008",
-    "co": "Wonka Labs",
-    "role": "Conversational AI Engineer",
-    "url": "https://example.com/jobs/wonka-convai",
-    "platform": "Djinni",
-    "status": "watch",
-    "statusDetail": "Interesting, but the role opens in Q3. Watching.",
-    "score": 70,
-    "tier": "B",
-    "ss": { "tech": 76, "comp": 66, "level": 70, "company": 66, "appeal": 74 },
-    "salary": "est. $4–5k/mo",
-    "loc": "Remote (EU)",
-    "voice": true,
-    "plus": ["Voice-bot product"],
-    "minus": ["Role not open yet"]
-  },
-  {
-    "id": "demo-009",
-    "co": "Cyberdyne",
-    "role": "Backend Engineer (Go)",
-    "url": "https://example.com/jobs/cyberdyne-go",
-    "platform": "LinkedIn",
-    "status": "disliked",
-    "score": 45,
-    "tier": "X",
-    "ss": { "tech": 40, "comp": 72, "level": 60, "company": 70, "appeal": 35 },
-    "salary": "$6–8k/mo",
-    "loc": "Remote",
-    "plus": ["Good comp"],
-    "minus": ["Go backend — outside focus", "No AI work"]
-  },
-  {
-    "id": "demo-010",
-    "co": "Acme AI",
-    "role": "LLM Evaluation Engineer",
-    "url": "https://example.com/jobs/acme-eval",
-    "platform": "DOU",
-    "status": "closed",
-    "statusDetail": "Posting removed from the board on a status recheck.",
-    "score": 81,
-    "tier": "A",
-    "ss": { "tech": 88, "comp": 70, "level": 78, "company": 72, "appeal": 80 },
-    "salary": "est. $5–7k/mo",
-    "salNum": 6000,
-    "loc": "Remote",
-    "plus": ["LLM-as-judge evaluation — perfect match"],
-    "minus": ["Posting closed"],
-    "note": "Short, specific note on why this eval role fits — used as the application/cover-letter placeholder in the demo."
-  }
-]
+  ]
+}

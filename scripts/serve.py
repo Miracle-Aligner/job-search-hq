@@ -36,9 +36,12 @@ HTML_PATH = ROOT / "job-search-hq.html"
 # /api/vacancies anyway; this file is just an offline file:// snapshot.
 LOCAL_HTML = ROOT / "job-search-hq.local.html"
 
-# Reuse the bake step on every PUT so the offline snapshot stays in sync.
+# Reuse the bake/validate steps on every PUT so the offline snapshot stays in
+# sync and we never write a malformed board.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bake import main as bake_main  # noqa: E402
+from board import normalize  # noqa: E402
+from validate import validate_document  # noqa: E402
 
 DEFAULT_PORT = 8765
 ENTRY_PATH = "/job-search-hq.html"
@@ -70,14 +73,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         try:
-            data = self._read_json_body()
+            body = self._read_json_body()
         except ValueError as e:
             self.send_error(400, str(e))
             return
-        if not isinstance(data, list):
-            self.send_error(400, "expected JSON array")
+        try:
+            doc = normalize(body)
+        except ValueError as e:
+            self.send_error(400, str(e))
             return
-        self._atomic_write(data)
+        errors, _ = validate_document(doc)
+        if errors:
+            self.send_error(400, "schema validation failed: " + "; ".join(errors[:3]))
+            return
+        self._atomic_write(doc)
         self._rebake_local()
         self.send_response(204)
         self.end_headers()
@@ -91,7 +100,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         try:
             if not LOCAL_HTML.exists():
                 shutil.copyfile(HTML_PATH, LOCAL_HTML)
-            bake_main(["--src", str(JSON_PATH), "--out", str(LOCAL_HTML)])
+            bake_main(["--src", str(JSON_PATH), "--out", str(LOCAL_HTML), "--local"])
         except Exception as e:  # noqa: BLE001 — best-effort
             sys.stderr.write(f"  local re-bake failed after write: {e}\n")
 
@@ -118,9 +127,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         except json.JSONDecodeError as e:
             raise ValueError(f"invalid JSON: {e}") from e
 
-    def _atomic_write(self, data: list) -> None:
+    def _atomic_write(self, doc: dict) -> None:
         tmp = JSON_PATH.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        tmp.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
         tmp.replace(JSON_PATH)
 
 

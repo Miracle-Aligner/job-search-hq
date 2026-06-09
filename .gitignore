@@ -45,3 +45,4 @@ __pycache__/
 .claude/sessions/
 .claude/tasks/
 .claude/settings.local.json
+.claude/launch.json

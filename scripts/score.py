@@ -14,14 +14,16 @@ Two subcommands:
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
+
+from board import load_board, save_board, vacancies_of
 
 ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = ROOT / "data" / "vacancies.json"
 
-# Weights sum to 1.0; docs/rubric.md is the canonical explanation.
+# Current rubric weights (sum to 0.95 → max attainable score 95).
+# docs/rubric.md is the canonical explanation.
 WEIGHTS: dict[str, float] = {
     "tech":    0.35,
     "comp":    0.20,
@@ -70,13 +72,15 @@ def _cmd_compute(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_retier(_args: argparse.Namespace) -> int:
-    if not JSON_PATH.exists():
-        print(f"error: {JSON_PATH} not found", file=sys.stderr)
+def _cmd_retier(args: argparse.Namespace) -> int:
+    path = Path(args.path) if getattr(args, "path", None) else JSON_PATH
+    if not path.exists():
+        print(f"error: {path} not found", file=sys.stderr)
         return 1
-    data = json.loads(JSON_PATH.read_text())
+    doc = load_board(path)
+    vacs = vacancies_of(doc)
     changed = 0
-    for v in data:
+    for v in vacs:
         score = v.get("score")
         if score is None:
             continue
@@ -84,8 +88,8 @@ def _cmd_retier(_args: argparse.Namespace) -> int:
         if v.get("tier") != new_tier:
             v["tier"] = new_tier
             changed += 1
-    JSON_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
-    print(f"retier: {changed}/{len(data)} entries updated")
+    save_board(doc, path)
+    print(f"retier: {changed}/{len(vacs)} entries updated")
     return 0
 
 
@@ -102,7 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     p_compute.add_argument("risk",    type=int, nargs="?", default=0)
     p_compute.set_defaults(fn=_cmd_compute)
 
-    p_retier = sub.add_parser("retier", help="rewrite tier on every vacancy in data/vacancies.json")
+    p_retier = sub.add_parser("retier", help="rewrite tier on every vacancy in a board file")
+    p_retier.add_argument("path", nargs="?", default=None, help="board file (default: data/vacancies.json)")
     p_retier.set_defaults(fn=_cmd_retier)
 
     args = parser.parse_args(argv)

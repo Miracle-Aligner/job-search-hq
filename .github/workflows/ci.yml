@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate sample dataset
+        run: python3 scripts/validate.py data/vacancies.sample.json
+
+      - name: No embedded-block drift
+        run: |
+          python3 scripts/build.py
+          if ! git diff --exit-code -- job-search-hq.html; then
+            echo "::error::job-search-hq.html is out of date — run 'python3 scripts/build.py' and commit the result."
+            exit 1
+          fi

@@ -39,6 +39,10 @@ company 15%
 appeal  10%
 ```
 
+The axis weights sum to **0.95**, so the maximum attainable `score` is 95 and
+the tier thresholds below are calibrated against that. (Kept as-is so existing
+scored entries stay comparable.)
+
 ## Risk adjustment (optional, ±5)
 
 `compute_score()` accepts an optional `risk` integer in `[-5, +5]` for facts that
@@ -63,10 +67,9 @@ re-derive every existing tier.
 ## Worked example
 
 ```bash
-$ python3 scripts/score.py compute 90 78 82 90 86
-score=86 tier=S
+$ python3 scripts/score.py compute 95 90 90 90 90
+score=87 tier=S
 ```
 
-That reads: tech=90 (perfect stack match), comp=78 (good pay), level=82 (right
-seniority), company=90 (top brand), appeal=86 (exciting domain) → weighted 85.6 →
-rounded to 86 → tier S.
+That reads: tech=95 (perfect stack match), comp=90, level=90, company=90,
+appeal=90 → weighted 87.25 → rounded to 87 → tier S.
