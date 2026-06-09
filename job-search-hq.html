@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Search HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0b0a; --bg2:#121110; --panel:#17150f; --panel2:#1c1a13;
+    --ink:#ece6da; --ink-dim:#9c958a; --ink-faint:#6a655c; --line:#2a2720;
+    --gold:#e6b34a; --gold-soft:#c9963a; --green:#7fbf6a; --red:#d97961; --blue:#7fa8c9; --purple:#b69bd6; --cyan:#7fc9c4; --teal:#79c3a6;
+    --bar:#241f17; --shadow:0 14px 40px -22px rgba(0,0,0,.85);
+  }
+  [data-theme="light"]{
+    --bg:#f4efe6; --bg2:#ece5d8; --panel:#fbf8f1; --panel2:#f3ede1;
+    --ink:#272018; --ink-dim:#6a6052; --ink-faint:#9a8f7d; --line:#ddd3c2;
+    --gold:#b07d1a; --gold-soft:#9a6c12; --green:#3f7d2e; --red:#b1492f; --blue:#386a8c; --purple:#6b4f9a; --cyan:#2f7a74; --teal:#2f7d5c;
+    --bar:#e0d6c4; --shadow:0 14px 36px -24px rgba(80,60,20,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:
+      radial-gradient(1200px 600px at 80% -5%, rgba(230,179,74,.07), transparent 60%),
+      radial-gradient(900px 500px at -5% 10%, rgba(127,168,201,.05), transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:"Hanken Grotesk",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:80px;transition:background .3s,color .3s}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;
+    background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:46px 46px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  a{color:inherit}
+
+  header{padding:42px 0 22px;border-bottom:1px solid var(--line)}
+  .topline{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+  h1{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(32px,5vw,56px);line-height:.98;letter-spacing:-.015em;margin:14px 0 6px}
+  h1 .it{font-style:italic;font-weight:500;color:var(--gold)}
+  .sub{color:var(--ink-dim);font-size:15px;max-width:640px}
+  .hbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .iconbtn{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);padding:8px 13px;border-radius:4px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .iconbtn:hover{border-color:var(--gold-soft);color:var(--ink)}
+  .iconbtn.primary{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
+  .srclabel{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint);margin-top:8px;letter-spacing:.04em}
+  .srclabel b{color:var(--gold-soft)}
+  .flash{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1408;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:9px 18px;border-radius:5px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+  .flash.show{opacity:1}
+
+  .funnel{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .fcell{flex:1;min-width:92px;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-top-width:2px;border-radius:6px;padding:11px 13px;cursor:pointer;transition:.15s}
+  .fcell:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .fcell.active{border-color:var(--gold);background:linear-gradient(160deg,rgba(230,179,74,.12),var(--bg2))}
+  .fcell .fnum{font-family:"Fraunces",serif;font-size:28px;font-weight:900;line-height:1}
+  .fcell .flbl{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px}
+
+  #addpanel{margin-top:14px;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--gold-soft);border-radius:8px;padding:18px 20px;display:none}
+  #addpanel.show{display:block}
+  #addpanel h3{font-family:"Fraunces",serif;font-size:18px;margin-bottom:12px}
+  .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:680px){.formgrid{grid-template-columns:1fr}}
+  .formgrid label{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:4px}
+  .formgrid input,.formgrid select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:7px 10px;border-radius:4px;font-size:13px;font-family:"Hanken Grotesk",sans-serif}
+  .formact{margin-top:12px;display:flex;gap:8px}
+
+  .controls{position:sticky;top:0;z-index:30;margin-top:22px;padding:12px 0;background:linear-gradient(var(--bg) 72%,transparent);display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .ctl-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+  .btn{font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);padding:6px 11px;border-radius:3px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--gold-soft);color:var(--ink)}
+  .btn.on{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
+  .search{flex:1;min-width:140px;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:3px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+  .search::placeholder{color:var(--ink-faint)}
+  .count{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint)}
+
+  #grid{display:flex;flex-direction:column;gap:13px;margin-top:8px}
+  .empty{text-align:center;padding:60px 24px;border:1px dashed var(--line);border-radius:10px;margin-top:10px}
+  .empty h3{font-family:"Fraunces",serif;font-size:24px;margin-bottom:10px}
+  .empty p{color:var(--ink-dim);font-size:14px;max-width:520px;margin:0 auto 16px}
+  .vac{background:linear-gradient(165deg,var(--panel),var(--bg2));border:1px solid var(--line);border-left-width:3px;border-radius:8px;overflow:hidden;transition:.18s}
+  .vac:hover{box-shadow:var(--shadow)}
+  .vac-top{display:grid;grid-template-columns:54px 1fr auto;gap:16px;padding:16px 20px;align-items:start}
+  @media(max-width:720px){.vac-top{grid-template-columns:1fr;gap:12px}}
+  .scorebox{text-align:center}
+  .score{font-family:"Fraunces",serif;font-size:34px;font-weight:900;line-height:.95}
+  .scorelbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  .head .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .plat{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;padding:2px 7px;border-radius:2px;border:1px solid var(--line);text-transform:uppercase}
+  .plat.DOU{color:var(--gold);border-color:#43381f} .plat.LinkedIn{color:var(--blue)} .plat.Djinni{color:var(--green)} .plat.Other{color:var(--ink-dim)}
+  .co{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .head h2{font-family:"Fraunces",serif;font-size:20px;font-weight:600;line-height:1.12;margin:2px 0 8px}
+  .head h2 a{text-decoration:none;border-bottom:1px solid transparent;transition:.15s}
+  .head h2 a:hover{color:var(--gold);border-color:var(--gold)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:10px;padding:3px 8px;border-radius:2px;border:1px solid var(--line);color:var(--ink-dim);background:rgba(0,0,0,.12)}
+  [data-theme="light"] .tag{background:rgba(0,0,0,.03)}
+  .tag.sal{color:var(--gold);border-color:#43381f} .tag.voice{color:var(--blue)} .tag.new{color:#1a1408;background:var(--gold);border-color:var(--gold);font-weight:700}
+  .ctrlcol{display:flex;flex-direction:column;gap:7px;align-items:flex-end;min-width:150px}
+  .statussel{font-family:"JetBrains Mono",monospace;font-size:11px;padding:6px 9px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;width:100%}
+  .stbadge{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:3px;text-align:center;width:100%}
+  .chatlink{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue)}
+
+  /* per-category sub-scores */
+  .subscores{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  @media(max-width:680px){.subscores{grid-template-columns:repeat(2,1fr)}}
+  .ss{background:var(--bg2);padding:8px 14px}
+  .ss .k{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+  .ss .v{display:flex;align-items:center;gap:7px;margin-top:4px}
+  .ss .vbar{flex:1;height:4px;background:var(--bar);border-radius:2px;overflow:hidden}
+  .ss .vbar i{display:block;height:100%}
+  .ss .num{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink)}
+
+  .statusdetail{margin:0 20px 14px;padding:10px 14px;background:rgba(127,168,201,.06);border:1px solid var(--line);border-left:2px solid var(--blue);border-radius:5px;font-size:13px;color:var(--ink-dim)}
+  .statusdetail b{color:var(--ink)}
+
+  details{margin:0 20px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.10);overflow:hidden}
+  [data-theme="light"] details{background:rgba(0,0,0,.02)}
+  summary{cursor:pointer;list-style:none;padding:10px 15px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;display:flex;align-items:center;justify-content:space-between;user-select:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:15px;color:var(--ink-faint)}
+  details[open] summary::after{content:"–"}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .dbody{padding:14px 16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.cols{grid-template-columns:1fr;gap:12px}}
+  .pm h4{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+  .pm.plus h4{color:var(--green)} .pm.minus h4{color:var(--red)}
+  .pm ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+  .pm li{font-size:13px;color:var(--ink-dim);padding-left:16px;position:relative}
+  .pm.plus li::before{content:"+";position:absolute;left:0;color:var(--green);font-family:"JetBrains Mono",monospace;font-weight:700}
+  .pm.minus li::before{content:"–";position:absolute;left:0;color:var(--red);font-family:"JetBrains Mono",monospace;font-weight:700}
+  .summary-line{margin-top:14px;padding-top:12px;border-top:1px dotted var(--line);font-size:13px;color:var(--ink);line-height:1.6}
+  .summary-line .lbl{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);display:block;margin-bottom:4px}
+
+  .cvrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .cvtag{font-family:"JetBrains Mono",monospace;font-size:10px;padding:4px 9px;border-radius:3px;border:1px solid var(--line)}
+  .cvtag.var{color:var(--gold)} .cvtag.asis{background:var(--green);color:#0c1208;font-weight:700} .cvtag.light{background:var(--gold);color:#1a1408;font-weight:700} .cvtag.real{background:var(--red);color:#1a0c08;font-weight:700}
+  .changes{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .changes li{font-size:13px;color:var(--ink-dim);padding-left:18px;position:relative}
+  .changes li::before{content:"→";position:absolute;left:0;color:var(--gold-soft);font-family:"JetBrains Mono",monospace}
+  .changes li.keep::before{content:"✓";color:var(--green)} .changes li.warn::before{content:"⚠";color:var(--red)}
+  .changes li b{color:var(--ink)}
+  .snippet,.noteblock{margin-top:12px;border:1px dashed var(--line);border-radius:5px;background:rgba(0,0,0,.18);overflow:hidden}
+  [data-theme="light"] .snippet,[data-theme="light"] .noteblock{background:rgba(0,0,0,.03)}
+  .snippet .sh,.noteblock .sh{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);padding:7px 11px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center}
+  .cp{cursor:pointer;color:var(--ink-faint);transition:.15s}.cp:hover{color:var(--gold)}
+  .snippet pre,.noteblock pre{padding:11px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.55;color:var(--ink);white-space:pre-wrap}
+  .mynotes{width:100%;min-height:70px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:10px 12px;font-family:"Hanken Grotesk",sans-serif;font-size:13.5px;resize:vertical}
+  .mynotes::placeholder{color:var(--ink-faint)}
+
+  /* alt-source links dropdown */
+  .altlinks{display:flex;flex-wrap:wrap;gap:9px}
+  .altlink{display:inline-flex;flex-direction:column;gap:3px;font-family:"JetBrains Mono",monospace;font-size:11px;padding:9px 14px;border:1px solid var(--line);border-radius:5px;background:var(--bg2);color:var(--ink);text-decoration:none;transition:.18s;min-width:180px}
+  .altlink:hover{border-color:var(--gold-soft);transform:translateY(-1px);box-shadow:var(--shadow);background:var(--panel)}
+  .altlink .albl{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:9.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .altlink .altdomain{font-family:"Hanken Grotesk",sans-serif;font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .altlink.DOU .albl{color:var(--gold)} .altlink.DOU{border-left:3px solid var(--gold)}
+  .altlink.LinkedIn .albl{color:var(--blue)} .altlink.LinkedIn{border-left:3px solid var(--blue)}
+  .altlink.Djinni .albl{color:var(--green)} .altlink.Djinni{border-left:3px solid var(--green)}
+  .altlink.Company .albl{color:var(--purple)} .altlink.Company{border-left:3px solid var(--purple)}
+  .altlink.Indeed .albl{color:var(--cyan)} .altlink.Indeed{border-left:3px solid var(--cyan)}
+  .altlink.Other .albl{color:var(--ink-dim)} .altlink.Other{border-left:3px solid var(--ink-dim)}
+  .al-count{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint);font-weight:400;letter-spacing:.05em;margin-left:6px}
+
+  footer{margin-top:42px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-dim)}
+  footer h3{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:11px}
+  footer p{max-width:800px;line-height:1.62;margin-bottom:9px}
+  footer b{color:var(--ink)} footer code{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--gold)}
+  .hidden{display:none!important}
+
+  /* one-click dislike */
+  .nope-btn{font-family:"JetBrains Mono",monospace;font-size:10px;background:transparent;border:1px solid var(--line);color:var(--ink-faint);padding:5px 9px;border-radius:3px;cursor:pointer;width:100%;letter-spacing:.05em;transition:.15s}
+  .nope-btn:hover{border-color:var(--red);color:var(--red);background:rgba(217,121,97,.06)}
+  .vac.is-disliked{opacity:.55}
+  .vac.is-disliked .head h2{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+
+  /* funnel: weight tiles by sqrt(count); active-pipeline accent; +more tile */
+  .fcell.fcell-active{box-shadow:inset 0 -2px 0 var(--gold-soft)}
+  .fcell.fcell-more{cursor:pointer;opacity:.55;border-top-color:var(--ink-faint)}
+  .fcell.fcell-more:hover{opacity:1}
+
+  /* schedule lane */
+  .schedule{margin-top:18px;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-left-width:3px;border-left-color:var(--gold-soft);border-radius:8px;padding:14px 18px}
+  .schedule-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+  .schedule-hd h3{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .schedule-hd .ev-count{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint)}
+  .evlist{display:flex;flex-direction:column;gap:6px}
+  .evrow{display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:5px;background:rgba(0,0,0,.12);cursor:pointer;transition:.15s}
+  [data-theme="light"] .evrow{background:rgba(0,0,0,.03)}
+  .evrow:hover{border-color:var(--gold-soft);transform:translateX(2px)}
+  .evrow.live{border-left:3px solid var(--green);background:rgba(127,191,106,.10)}
+  .evrow.overdue{border-left:3px solid var(--red);opacity:.65}
+  .evrow.today{border-left:3px solid var(--gold)}
+  .evrow.tomorrow{border-left:3px solid var(--cyan)}
+  .evrow.week{border-left:3px solid var(--blue)}
+  .evrow.later{border-left:3px solid var(--ink-faint)}
+  .evrow .ev-time{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink)}
+  .evrow .ev-bucket{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:2px}
+  .evrow .ev-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .evrow .ev-co{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .evrow .ev-title{font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .evrow .ev-meta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint)}
+  .evrow .ev-actions{display:flex;gap:6px;align-items:center}
+  .evrow .join{font-family:"JetBrains Mono",monospace;font-size:10px;background:var(--gold);color:#1a1408;border:none;padding:6px 11px;border-radius:3px;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap}
+  .evrow .join:hover{filter:brightness(1.1)}
+  .evlater-toggle{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint);cursor:pointer;padding:6px 0;text-align:center;border-top:1px dotted var(--line);margin-top:4px;letter-spacing:.1em}
+  .evlater-toggle:hover{color:var(--gold)}
+  .vac.flash-target{box-shadow:0 0 0 2px var(--gold),var(--shadow)!important;transition:box-shadow .3s}
+  @media(max-width:680px){
+    .evrow{grid-template-columns:1fr;gap:6px}
+    .evrow .ev-actions{justify-self:flex-start}
+  }
+
+  /* per-card event editor */
+  .evcard-list{display:flex;flex-direction:column;gap:7px;margin-bottom:9px}
+  .evcard-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:5px;background:rgba(0,0,0,.10)}
+  [data-theme="light"] .evcard-row{background:rgba(0,0,0,.02)}
+  .evcard-row.done{opacity:.55}
+  .evcard-row .ec-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .evcard-row .ec-when{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink)}
+  .evcard-row .ec-what{font-size:13.5px;color:var(--ink)}
+  .evcard-row .ec-meta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint)}
+  .evcard-row .ec-acts{display:flex;gap:6px;flex-wrap:wrap}
+  .evcard-row .ec-btn{font-family:"JetBrains Mono",monospace;font-size:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);padding:5px 9px;border-radius:3px;cursor:pointer;text-decoration:none}
+  .evcard-row .ec-btn:hover{border-color:var(--gold-soft);color:var(--ink)}
+  .ev-add-btn{font-family:"JetBrains Mono",monospace;font-size:10.5px;background:transparent;border:1px dashed var(--line);color:var(--ink-dim);padding:8px 12px;border-radius:3px;cursor:pointer;width:100%;letter-spacing:.1em;text-transform:uppercase}
+  .ev-add-btn:hover{border-color:var(--gold-soft);color:var(--gold)}
+  .evform{padding:11px 13px;border:1px dashed var(--gold-soft);border-radius:5px;background:rgba(0,0,0,.10);margin-top:9px;display:none}
+  .evform.show{display:block}
+  [data-theme="light"] .evform{background:rgba(0,0,0,.02)}
+  .evform-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 11px}
+  @media(max-width:680px){.evform-grid{grid-template-columns:1fr}}
+  .evform label{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:3px}
+  .evform input,.evform select,.evform textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:6px 9px;border-radius:3px;font-size:12.5px;font-family:"Hanken Grotesk",sans-serif}
+  .evform textarea{min-height:44px;resize:vertical;font-family:"Hanken Grotesk",sans-serif}
+  .evform-acts{margin-top:11px;display:flex;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="topline">
+      <div>
+        <div class="eyebrow">Personal job-search CRM · data: data/vacancies.json</div>
+        <h1>Job Search <span class="it">HQ</span></h1>
+        <p class="sub">Every role in one place — scored by category, status-tracked, with CV tailoring and the DOU note in each card. Data lives in <code>vacancies.json</code>; the app reads and writes it.</p>
+        <div class="srclabel" id="srclabel">data source: —</div>
+      </div>
+      <div class="hbtns">
+        <button class="iconbtn" id="themeBtn">☀ Light</button>
+        <button class="iconbtn" id="addBtn">+ Add vacancy</button>
+        <button class="iconbtn" id="openBtn">📂 Open data file</button>
+        <button class="iconbtn primary" id="saveBtn">💾 Save</button>
+      </div>
+    </div>
+
+    <div class="funnel" id="funnel"></div>
+    <div id="addpanel">
+      <h3>Add a vacancy</h3>
+      <div class="formgrid">
+        <div><label>Company</label><input id="f-co" placeholder="Company name"></div>
+        <div><label>Role</label><input id="f-role" placeholder="Role title"></div>
+        <div><label>URL</label><input id="f-url" placeholder="https://..."></div>
+        <div><label>Platform</label><select id="f-plat"><option>DOU</option><option>LinkedIn</option><option>Djinni</option><option>Other</option></select></div>
+        <div><label>Status</label><select id="f-status"></select></div>
+        <div><label>Score (0–100, optional)</label><input id="f-score" type="number" min="0" max="100" placeholder="—"></div>
+        <div><label>Salary (optional)</label><input id="f-sal" placeholder="est. $X–Yk"></div>
+        <div><label>Location (optional)</label><input id="f-loc" placeholder="Remote"></div>
+      </div>
+      <div class="formact">
+        <button class="iconbtn primary" id="f-add">Add to board</button>
+        <button class="iconbtn" id="f-cancel">Cancel</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="schedule hidden" id="schedule">
+    <div class="schedule-hd"><h3>Schedule</h3><span class="ev-count" id="ev-count"></span></div>
+    <div class="evlist" id="evlist"></div>
+  </section>
+
+  <div class="controls">
+    <input class="search" id="search" placeholder="search company / role…">
+    <span class="ctl-label">Sort</span>
+    <button class="btn on" data-sort="status">Pipeline</button>
+    <button class="btn" data-sort="score">Score</button>
+    <span class="ctl-label">Platform</span>
+    <button class="btn on" data-plat="all">All</button>
+    <button class="btn" data-plat="DOU">DOU</button>
+    <button class="btn" data-plat="LinkedIn">LinkedIn</button>
+    <button class="btn" data-plat="Djinni">Djinni</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="grid"></div>
+
+  <footer>
+    <h3>Data file · how reading & writing works</h3>
+    <p><b>Source of truth is <code>data/vacancies.json</code></b>. The skills and scripts edit the JSON directly; the app reads it on load.</p>
+    <p><b>To get live two-way editing</b> (status dropdowns, “My notes”, “+ Add vacancy” all writing straight back to the file): serve the folder once — <code>python3 -m http.server</code> — open <code>http://localhost:8000/job-search-hq.html</code>, then click <b>📂 Open data file</b> and pick <code>data/vacancies.json</code>. On a Chromium browser that grants live read+write; edits save through automatically.</p>
+    <p><b>Anywhere else</b> (double-clicked file, Safari/Firefox, or the Claude preview pane): the data is baked into this HTML as a <code>&lt;script type="application/json"&gt;</code> block, so the board renders immediately on <code>file://</code> in any browser. 📂 Open data file still <i>reads</i> your JSON via a normal file picker, edits autosave to this browser, and <b>💾 Save</b> downloads an updated <code>vacancies.json</code> you drop back in <code>data/</code>. After editing the JSON, re-bake the HTML: <code>python3 scripts/bake.py</code>.</p>
+    <p style="margin-top:12px;font-style:italic;color:var(--ink-faint)">Scores (overall + the five category bars: tech fit / pay / level / company / appeal) are structured judgement, not ground truth. Statuses reflect what you've told me. Djinni-sourced cards show real company names once revealed in your process.</p>
+  </footer>
+</div>
+
+<input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+<div class="flash" id="flash"></div>
+
+<!-- VACANCIES_DATA:START — auto-generated by scripts/bake.py; do not edit by hand -->
+<script type="application/json" id="vacancies-data">[
+  {
+    "id": "demo-001",
+    "co": "Nimbus Robotics",
+    "role": "Senior AI Engineer, Voice",
+    "url": "https://example.com/jobs/nimbus-voice-ai",
+    "platform": "DOU",
+    "status": "to_apply",
+    "statusDetail": "Open role — strong match, not yet applied.",
+    "score": 84,
+    "tier": "A",
+    "ss": {
+      "tech": 88,
+      "comp": 72,
+      "level": 80,
+      "company": 78,
+      "appeal": 90
+    },
+    "salary": "est. $4–6k/mo",
+    "salNum": 5000,
+    "loc": "Remote (EU)",
+    "voice": true,
+    "isNew": true,
+    "plus": [
+      "Voice/ASR core to the product",
+      "Strong async-Python culture"
+    ],
+    "minus": [
+      "Comp band not stated"
+    ],
+    "summary": "Build low-latency voice agents for warehouse robotics.",
+    "cv": {
+      "variant": "VOICE",
+      "verdict": "light",
+      "changes": [
+        {
+          "x": "Lead with the dissertation NLP framing.",
+          "t": "add"
+        },
+        {
+          "x": "Trim the RAG section to a single line.",
+          "t": "cut"
+        }
+      ],
+      "snippet": {
+        "label": "Summary line",
+        "text": "Voice-AI engineer — real-time ASR/TTS pipelines, sub-300ms agent loops."
+      }
+    },
+    "altLinks": [
+      {
+        "platform": "LinkedIn",
+        "url": "https://example.com/linkedin/nimbus-voice",
+        "label": "Same role on LinkedIn"
+      }
+    ]
+  },
+  {
+    "id": "demo-002",
+    "co": "Globex Analytics",
+    "role": "LLM Platform Engineer",
+    "url": "https://example.com/jobs/globex-llm",
+    "platform": "Djinni",
+    "status": "applied",
+    "statusDetail": "Applied 2026-06-02 via Djinni. Awaiting recruiter reply.",
+    "score": 79,
+    "tier": "A",
+    "ss": {
+      "tech": 85,
+      "comp": 75,
+      "level": 78,
+      "company": 70,
+      "appeal": 74
+    },
+    "salary": "$5–7k/mo",
+    "salNum": 6000,
+    "loc": "Remote",
+    "plus": [
+      "Multi-provider LLM orchestration",
+      "Open-source observability stack"
+    ],
+    "minus": [
+      "Series A — runway risk"
+    ],
+    "summary": "Own the orchestration layer behind a multi-model agent product.",
+    "cv": {
+      "variant": "LLM",
+      "verdict": "asis",
+      "changes": [
+        {
+          "x": "Send as-is — the stack matches cleanly."
+        }
+      ]
+    }
+  },
+  {
+    "id": "demo-003",
+    "co": "Initech Cloud",
+    "role": "Machine Learning Engineer",
+    "url": "https://example.com/jobs/initech-ml",
+    "platform": "LinkedIn",
+    "status": "hr_screen",
+    "statusDetail": "HR screen scheduled. Recruiter friendly; comp still TBD.",
+    "score": 71,
+    "tier": "B",
+    "ss": {
+      "tech": 74,
+      "comp": 68,
+      "level": 72,
+      "company": 72,
+      "appeal": 66
+    },
+    "salary": "est. $4–5k/mo",
+    "salNum": 4500,
+    "loc": "Hybrid (Kyiv)",
+    "chat": "https://example.com/chat/initech",
+    "plus": [
+      "Recognizable brand"
+    ],
+    "minus": [
+      "Classic ML / ranking focus — a known gap"
+    ],
+    "events": [
+      {
+        "id": "ev-demo-003-1",
+        "kind": "interview",
+        "at": "2026-06-15T13:00",
+        "durationMin": 30,
+        "title": "HR screen",
+        "via": "Meet",
+        "meetingUrl": "https://example.com/meet/initech-hr",
+        "notes": "Recruiter call — comp expectations, timeline."
+      }
+    ]
+  },
+  {
+    "id": "demo-004",
+    "co": "Umbrella Health AI",
+    "role": "NLP Engineer",
+    "url": "https://example.com/jobs/umbrella-nlp",
+    "platform": "DOU",
+    "status": "tech_interview",
+    "statusDetail": "Passed HR. Tech interview next — system design + live coding.",
+    "score": 82,
+    "tier": "A",
+    "ss": {
+      "tech": 86,
+      "comp": 74,
+      "level": 80,
+      "company": 80,
+      "appeal": 80
+    },
+    "salary": "$6–8k/mo",
+    "salNum": 7000,
+    "loc": "Remote",
+    "voice": true,
+    "plus": [
+      "Clinical NLP — high impact",
+      "Strong engineering brand"
+    ],
+    "minus": [
+      "Healthcare compliance overhead"
+    ],
+    "events": [
+      {
+        "id": "ev-demo-004-1",
+        "kind": "interview",
+        "at": "2026-06-18T15:00",
+        "durationMin": 60,
+        "title": "Tech interview",
+        "via": "Zoom",
+        "meetingUrl": "https://example.com/zoom/umbrella-tech",
+        "notes": "System design: streaming ASR pipeline."
+      }
+    ],
+    "cv": {
+      "variant": "VOICE",
+      "verdict": "real",
+      "changes": [
+        {
+          "x": "Move the clinical-NLP project to the top.",
+          "t": "add"
+        },
+        {
+          "x": "Quantify the latency wins (ms, p95).",
+          "t": "add"
+        }
+      ]
+    }
+  },
+  {
+    "id": "demo-005",
+    "co": "Hooli Search",
+    "role": "Senior ML Engineer, Ranking",
+    "url": "https://example.com/jobs/hooli-ranking",
+    "platform": "LinkedIn",
+    "status": "rejected",
+    "statusDetail": "Rejected after HR — wanted 5+ yrs ranking experience.",
+    "score": 58,
+    "tier": "C",
+    "ss": {
+      "tech": 55,
+      "comp": 80,
+      "level": 62,
+      "company": 85,
+      "appeal": 50
+    },
+    "salary": "$8–10k/mo",
+    "salNum": 9000,
+    "loc": "Remote (US hours)",
+    "plus": [
+      "Top brand, excellent comp"
+    ],
+    "minus": [
+      "Ranking / recsys — core gap",
+      "US time zone"
+    ]
+  },
+  {
+    "id": "demo-006",
+    "co": "Pied Piper",
+    "role": "Founding AI Engineer",
+    "url": "https://example.com/jobs/piedpiper-ai",
+    "platform": "Djinni",
+    "status": "to_apply",
+    "statusDetail": "Greenfield agent product — high interest.",
+    "score": 76,
+    "tier": "A",
+    "ss": {
+      "tech": 82,
+      "comp": 65,
+      "level": 78,
+      "company": 62,
+      "appeal": 88
+    },
+    "salary": "equity-heavy",
+    "loc": "Remote",
+    "isNew": true,
+    "plus": [
+      "Greenfield agentic product",
+      "High autonomy"
+    ],
+    "minus": [
+      "Early-stage comp risk"
+    ],
+    "summary": "Own the agent stack end-to-end for a seed-stage startup."
+  },
+  {
+    "id": "demo-007",
+    "co": "Stark Data",
+    "role": "AI Engineer (RAG)",
+    "url": "https://example.com/jobs/stark-rag",
+    "platform": "DOU",
+    "status": "to_apply",
+    "score": 73,
+    "tier": "B",
+    "ss": {
+      "tech": 80,
+      "comp": 70,
+      "level": 72,
+      "company": 68,
+      "appeal": 70
+    },
+    "salary": "est. $4–6k/mo",
+    "salNum": 5000,
+    "loc": "Remote",
+    "plus": [
+      "RAG + pgvector — direct match"
+    ],
+    "minus": [
+      "Services shop, not a product company"
+    ],
+    "cv": {
+      "variant": "LLM",
+      "verdict": "light",
+      "changes": [
+        {
+          "x": "Foreground the ChromaDB / pgvector work."
+        }
+      ]
+    }
+  },
+  {
+    "id": "demo-008",
+    "co": "Wonka Labs",
+    "role": "Conversational AI Engineer",
+    "url": "https://example.com/jobs/wonka-convai",
+    "platform": "Djinni",
+    "status": "watch",
+    "statusDetail": "Interesting, but the role opens in Q3. Watching.",
+    "score": 70,
+    "tier": "B",
+    "ss": {
+      "tech": 76,
+      "comp": 66,
+      "level": 70,
+      "company": 66,
+      "appeal": 74
+    },
+    "salary": "est. $4–5k/mo",
+    "loc": "Remote (EU)",
+    "voice": true,
+    "plus": [
+      "Voice-bot product"
+    ],
+    "minus": [
+      "Role not open yet"
+    ]
+  },
+  {
+    "id": "demo-009",
+    "co": "Cyberdyne",
+    "role": "Backend Engineer (Go)",
+    "url": "https://example.com/jobs/cyberdyne-go",
+    "platform": "LinkedIn",
+    "status": "disliked",
+    "score": 45,
+    "tier": "X",
+    "ss": {
+      "tech": 40,
+      "comp": 72,
+      "level": 60,
+      "company": 70,
+      "appeal": 35
+    },
+    "salary": "$6–8k/mo",
+    "loc": "Remote",
+    "plus": [
+      "Good comp"
+    ],
+    "minus": [
+      "Go backend — outside focus",
+      "No AI work"
+    ]
+  },
+  {
+    "id": "demo-010",
+    "co": "Acme AI",
+    "role": "LLM Evaluation Engineer",
+    "url": "https://example.com/jobs/acme-eval",
+    "platform": "DOU",
+    "status": "closed",
+    "statusDetail": "Posting removed from the board on a status recheck.",
+    "score": 81,
+    "tier": "A",
+    "ss": {
+      "tech": 88,
+      "comp": 70,
+      "level": 78,
+      "company": 72,
+      "appeal": 80
+    },
+    "salary": "est. $5–7k/mo",
+    "salNum": 6000,
+    "loc": "Remote",
+    "plus": [
+      "LLM-as-judge evaluation — perfect match"
+    ],
+    "minus": [
+      "Posting closed"
+    ],
+    "note": "Short, specific note on why this eval role fits — used as the application/cover-letter placeholder in the demo."
+  }
+]</script>
+<!-- VACANCIES_DATA:END -->
+
+<script>
+// ---------- status model ----------
+const STAGES=[
+  {k:"to_apply",l:"To apply",c:"var(--ink-faint)"},
+  {k:"applied",l:"Applied",c:"var(--blue)"},
+  {k:"hr_screen",l:"HR screen",c:"var(--cyan)"},
+  {k:"tech_interview",l:"Tech int.",c:"var(--purple)"},
+  {k:"final",l:"Final stages",c:"var(--teal)"},
+  {k:"offer",l:"Offer",c:"var(--green)"},
+  {k:"rejected",l:"Rejected",c:"var(--red)"},
+  {k:"closed",l:"Closed",c:"var(--ink-faint)"},
+  {k:"watch",l:"Watch",c:"var(--gold-soft)"},
+  {k:"disliked",l:"Disliked",c:"var(--ink-faint)"}
+];
+const STMAP=Object.fromEntries(STAGES.map((s,i)=>[s.k,{...s,i}]));
+const ACTIVE_STAGES=new Set(["applied","hr_screen","tech_interview","final","offer"]);
+const SS_KEYS=[["tech","Tech fit"],["comp","Pay"],["level","Level"],["company","Company"],["appeal","Appeal"]];
+
+const EVENT_KINDS=[
+  {k:"interview",      l:"Interview"},
+  {k:"take_home_due",  l:"Take-home due"},
+  {k:"follow_up",      l:"Follow-up"},
+  {k:"offer_deadline", l:"Offer deadline"},
+  {k:"other",          l:"Other"}
+];
+const EKMAP=Object.fromEntries(EVENT_KINDS.map(k=>[k.k,k]));
+const VIA_OPTIONS=["","Zoom","Teams","Meet","Phone","In-person","Other"];
+const BUCKET_ORDER=["live","overdue","today","tomorrow","week","later"];
+const BUCKET_LABEL={live:"Live now",overdue:"Overdue",today:"Today",tomorrow:"Tomorrow",week:"This week",later:"Later"};
+
+// ---------- storage wrapper (autosave backup) ----------
+const Store={mem:{},useMem:false,
+  async get(k){ if(this.useMem) return this.mem[k]??null; try{const r=await window.storage.get(k,false);return r?r.value:null;}catch(e){return null;} },
+  async set(k,v){ if(this.useMem){this.mem[k]=v;return;} try{await window.storage.set(k,v,false);}catch(e){this.useMem=true;this.mem[k]=v;} }
+};
+
+// ---------- app state ----------
+const state={data:[],fileHandle:null,source:"—",mode:"local"};
+// mode:
+//   "api"      — scripts/serve.py is up; PUT /api/vacancies on every change
+//   "file"     — File System Access handle connected; write through it
+//   "readonly" — fetched but no write channel (file:// embed, or static HTTP)
+//   "local"    — no persistence channel; localStorage autosave only
+let theme="dark", sortBy="status", platFilter="all", stageFilter="all", query="";
+
+const $=id=>document.getElementById(id);
+function applyTheme(){ document.documentElement.setAttribute("data-theme",theme); $("themeBtn").textContent= theme==="dark"?"☀ Light":"☾ Dark"; }
+function updateSourceLabel(){ $("srclabel").innerHTML="data source: <b>"+state.source+"</b>"+(state.data.length?" · "+state.data.length+" roles":""); }
+let flashTimer;
+function flash(msg){ const f=$("flash"); f.textContent=msg; f.classList.add("show"); clearTimeout(flashTimer); flashTimer=setTimeout(()=>f.classList.remove("show"),1600); }
+
+async function init(){
+  if(!window.storage) Store.useMem=true;
+  const t=await Store.get("jobsearch:theme"); theme=t||"dark"; applyTheme();
+  buildStatusOptions();
+  await loadData();
+}
+
+async function loadData(){
+  // 1) API endpoint — only when served via scripts/serve.py (auto-load + auto-save)
+  if(location.protocol!=="file:"){
+    try{
+      const r=await fetch("/api/vacancies",{cache:"no-store"});
+      if(r.ok){
+        state.data=await r.json();
+        state.source="/api/vacancies (live auto-save)";
+        state.mode="api";
+        return afterLoad();
+      }
+    }catch(e){}
+  }
+  // 2) sibling JSON via fetch (static HTTP serving — read-only fallback)
+  try{
+    const r=await fetch("./data/vacancies.json",{cache:"no-store"});
+    if(r.ok){ state.data=await r.json(); state.source="vacancies.json (fetched, read-only)"; state.mode="readonly"; return afterLoad(); }
+  }catch(e){}
+  // 2b) sample dataset (fresh public clone with no real data — read-only demo)
+  try{
+    const r=await fetch("./data/vacancies.sample.json",{cache:"no-store"});
+    if(r.ok){ state.data=await r.json(); state.source="vacancies.sample.json (demo, read-only)"; state.mode="readonly"; return afterLoad(); }
+  }catch(e){}
+  // 3) embedded JSON block (file:// in any browser — read-only)
+  try{
+    const el=document.getElementById("vacancies-data");
+    if(el){
+      const parsed=JSON.parse(el.textContent||"[]");
+      if(Array.isArray(parsed)&&parsed.length){
+        state.data=parsed;
+        state.source="embedded (file:// read-only)";
+        state.mode="readonly";
+        return afterLoad();
+      }
+    }
+  }catch(e){}
+  // 4) last autosave in this browser
+  try{ const s=await Store.get("jobsearch:data"); if(s){ const d=JSON.parse(s); if(d&&d.length){ state.data=d; state.source="local autosave"; state.mode="local"; return afterLoad(); } } }catch(e){}
+  // 5) nothing yet
+  state.data=[]; state.source="none — open your data file"; state.mode="local"; afterLoad();
+}
+function afterLoad(){ updateSourceLabel(); render(); }
+
+async function persist(){
+  await Store.set("jobsearch:data", JSON.stringify(state.data));         // always autosave to localStorage
+  if(state.mode==="api"){                                                // PUT to scripts/serve.py
+    try{
+      const r=await fetch("/api/vacancies",{
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(state.data),
+      });
+      if(r.ok){ flash("Saved ✓"); }
+      else{ flash("Save failed: "+r.status); console.warn("PUT",r.status,await r.text()); }
+    }catch(e){
+      console.warn("API save failed:",e);
+      flash("Save error — kept in browser");
+    }
+    return;
+  }
+  if(state.fileHandle){                                                  // File System Access write-through
+    try{ const w=await state.fileHandle.createWritable(); await w.write(JSON.stringify(state.data,null,2)); await w.close(); }
+    catch(e){ console.warn("file write failed:",e); }
+  }
+}
+
+const byId=id=>state.data.find(v=>v.id===id);
+function setStatus(id,st){ const v=byId(id); if(v){ v.status=st; persist(); render(); } }
+function setNotes(id,txt){ const v=byId(id); if(v){ v.userNotes=txt; persist(); } }
+
+// ---------- file open / save ----------
+async function openDataFile(){
+  if(window.showOpenFilePicker){
+    try{
+      const [h]=await window.showOpenFilePicker({types:[{description:"JSON",accept:{"application/json":[".json"]}}]});
+      const f=await h.getFile(); const parsed=JSON.parse(await f.text());
+      if(state.mode==="api"){
+        // Replace the server's data with what was picked.
+        state.data=parsed; await persist(); updateSourceLabel(); render(); flash("Loaded → pushed to server ✓");
+      }else{
+        state.fileHandle=h; state.data=parsed;
+        state.source="vacancies.json (live read+write)"; state.mode="file";
+        afterLoad(); flash("Connected — edits save to file ✓");
+      }
+      return;
+    }catch(e){ if(e&&e.name==="AbortError") return; /* fall through to input */ }
+  }
+  $("fileInput").click();
+}
+$("fileInput").onchange=async()=>{
+  const f=$("fileInput").files[0]; if(!f) return;
+  try{
+    const parsed=JSON.parse(await f.text());
+    state.data=parsed; state.fileHandle=null;
+    if(state.mode==="api"){
+      await persist(); updateSourceLabel(); render(); flash("Loaded → pushed to server ✓");
+    }else{
+      state.mode="local"; state.source="vacancies.json (imported — use Save to write back)";
+      afterLoad(); flash("Loaded ✓");
+    }
+  }
+  catch(e){ alert("Could not parse JSON: "+e.message); }
+};
+async function saveData(){
+  if(state.mode==="api"){ await persist(); return; }                     // persist() already flashes
+  if(state.fileHandle){ await persist(); flash("Saved to file ✓"); return; }
+  if(window.showSaveFilePicker){
+    try{ const h=await window.showSaveFilePicker({suggestedName:"vacancies.json",types:[{description:"JSON",accept:{"application/json":[".json"]}}]});
+      state.fileHandle=h; state.mode="file"; await persist();
+      state.source="vacancies.json (live read+write)"; updateSourceLabel(); flash("Saved ✓"); return; }
+    catch(e){ if(e&&e.name==="AbortError") return; }
+  }
+  // universal fallback: download
+  const blob=new Blob([JSON.stringify(state.data,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="vacancies.json"; a.click(); URL.revokeObjectURL(a.href);
+  flash("Downloaded vacancies.json ✓");
+}
+
+function buildStatusOptions(){ $("f-status").innerHTML=STAGES.map(s=>`<option value="${s.k}">${s.l}</option>`).join(""); }
+
+// ---------- events ----------
+function parseAt(at){ if(!at) return null; const d=new Date(at); return isNaN(d.getTime())?null:d; }
+function eventEnd(ev){ const at=parseAt(ev.at); if(!at) return null; return new Date(at.getTime()+((ev.durationMin||0)*60000)); }
+function isDone(ev,now){ const end=eventEnd(ev); if(!end) return false; return new Date(end.getTime()+60*60000)<now; }
+function startOfDay(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function eventBucket(ev,now){
+  const at=parseAt(ev.at); if(!at) return null;
+  const end=eventEnd(ev);
+  if(at<=now && now<end) return "live";
+  if(isDone(ev,now)) return "overdue";
+  const t0=startOfDay(now);
+  const t1=new Date(t0.getTime()+24*3600*1000);
+  const t2=new Date(t0.getTime()+2*24*3600*1000);
+  const t7=new Date(t0.getTime()+7*24*3600*1000);
+  if(at>=t0&&at<t1) return "today";
+  if(at>=t1&&at<t2) return "tomorrow";
+  if(at>=t2&&at<t7) return "week";
+  return "later";
+}
+function eventTitle(ev){ return ev.title || (EKMAP[ev.kind]?.l) || "Event"; }
+function fmtTime(d){ return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",hour12:false}); }
+function fmtWeekday(d){ return d.toLocaleDateString([], {weekday:"short"}); }
+function fmtDate(d){ return d.toLocaleDateString([], {month:"short",day:"numeric"}); }
+function fmtFull(d){ return d.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"})+" "+fmtTime(d); }
+function bucketTimeLabel(bucket,at){
+  if(bucket==="live") return "NOW · "+fmtTime(at);
+  if(bucket==="overdue") return fmtDate(at)+" "+fmtTime(at);
+  if(bucket==="today"||bucket==="tomorrow") return fmtTime(at);
+  if(bucket==="week") return fmtWeekday(at)+" "+fmtTime(at);
+  return fmtDate(at)+" "+fmtTime(at);
+}
+function collectEvents(){
+  const now=new Date();
+  const cutoff=new Date(startOfDay(now).getTime()-24*3600*1000); // hide events from before yesterday
+  const out=[];
+  state.data.forEach(v=>{
+    (v.events||[]).forEach(ev=>{
+      const at=parseAt(ev.at); if(!at||at<cutoff) return;
+      out.push({vac:v, ev, at, bucket:eventBucket(ev,now)});
+    });
+  });
+  out.sort((a,b)=>a.at-b.at);
+  return out;
+}
+
+let laterExpanded=false;
+function renderSchedule(){
+  const lane=$("schedule"); if(!lane) return;
+  const items=collectEvents();
+  if(!items.length){ lane.classList.add("hidden"); return; }
+  lane.classList.remove("hidden");
+
+  const groups={}; BUCKET_ORDER.forEach(b=>groups[b]=[]);
+  items.forEach(it=>{ if(groups[it.bucket]) groups[it.bucket].push(it); });
+
+  const upcoming=groups.live.length+groups.today.length+groups.tomorrow.length+groups.week.length;
+  const parts=[];
+  if(upcoming) parts.push(upcoming+" upcoming");
+  if(groups.overdue.length) parts.push(groups.overdue.length+" overdue");
+  if(groups.later.length) parts.push(groups.later.length+" later");
+  $("ev-count").textContent=parts.join(" · ");
+
+  const row=it=>{
+    const ev=it.ev, v=it.vac;
+    const tl=bucketTimeLabel(it.bucket,it.at);
+    const bl=BUCKET_LABEL[it.bucket];
+    const dur=ev.durationMin?` · ${ev.durationMin}min`:"";
+    const via=ev.via?` · ${ev.via}`:"";
+    const kindL=EKMAP[ev.kind]?.l||"";
+    const join=ev.meetingUrl?`<a class="join" href="${ev.meetingUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Join ↗</a>`:"";
+    return `<div class="evrow ${it.bucket}" data-vacid="${v.id}">
+      <div class="ev-time"><span class="ev-bucket">${bl}</span>${tl}</div>
+      <div class="ev-body">
+        <span class="ev-co">${v.co}</span>
+        <span class="ev-title">${eventTitle(ev)}</span>
+        <span class="ev-meta">${kindL}${dur}${via}</span>
+      </div>
+      <div class="ev-actions">${join}</div>
+    </div>`;
+  };
+
+  let html="";
+  ["live","overdue","today","tomorrow","week"].forEach(b=>groups[b].forEach(it=>{html+=row(it);}));
+  if(groups.later.length){
+    if(laterExpanded){
+      groups.later.forEach(it=>{html+=row(it);});
+      html+=`<div class="evlater-toggle" id="later-toggle">▴ hide ${groups.later.length} later</div>`;
+    } else {
+      html+=`<div class="evlater-toggle" id="later-toggle">▾ show ${groups.later.length} later</div>`;
+    }
+  }
+
+  $("evlist").innerHTML=html;
+  $("evlist").querySelectorAll(".evrow").forEach(r=>{
+    r.onclick=()=>jumpToCard(r.dataset.vacid);
+  });
+  const tog=$("later-toggle"); if(tog) tog.onclick=()=>{ laterExpanded=!laterExpanded; renderSchedule(); };
+}
+
+function jumpToCard(vacId){
+  const v=byId(vacId); if(!v) return;
+  let changed=false;
+  if(platFilter!=="all" && v.platform!==platFilter){
+    platFilter="all";
+    document.querySelectorAll("[data-plat]").forEach(b=>b.classList.toggle("on",b.dataset.plat==="all"));
+    changed=true;
+  }
+  if(stageFilter!=="all" && v.status!==stageFilter){ stageFilter="all"; changed=true; }
+  if(query){ query=""; $("search").value=""; changed=true; }
+  if(changed) render();
+  setTimeout(()=>{
+    const el=document.querySelector(`.vac[data-id="${vacId}"]`);
+    if(el){
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+      el.classList.add("flash-target");
+      setTimeout(()=>el.classList.remove("flash-target"),1500);
+    }
+  },60);
+}
+
+// ---------- event editing ----------
+let editingEv=null; // {vacId, evId} when editing an existing event
+function findEvForm(vacId){ return document.querySelector(`.evform[data-vacid="${vacId}"]`); }
+function fillEvForm(vacId, ev){
+  const f=findEvForm(vacId); if(!f) return;
+  ev=ev||{};
+  f.querySelector(".ef-at").value=ev.at||"";
+  f.querySelector(".ef-dur").value=ev.durationMin??"";
+  f.querySelector(".ef-kind").value=ev.kind||"interview";
+  f.querySelector(".ef-title").value=ev.title||"";
+  f.querySelector(".ef-via").value=ev.via||"";
+  f.querySelector(".ef-url").value=ev.meetingUrl||"";
+  f.querySelector(".ef-notes").value=ev.notes||"";
+  f.classList.add("show");
+}
+function showEvForm(vacId){ editingEv=null; fillEvForm(vacId,{}); }
+function hideEvForm(vacId){ const f=findEvForm(vacId); if(f) f.classList.remove("show"); editingEv=null; }
+function saveEvForm(vacId){
+  const v=byId(vacId); if(!v) return;
+  const f=findEvForm(vacId);
+  const at=f.querySelector(".ef-at").value.trim();
+  if(!at){ alert("'When' is required."); return; }
+  const ev={
+    kind: f.querySelector(".ef-kind").value,
+    at,
+    durationMin: +f.querySelector(".ef-dur").value||0,
+  };
+  const title=f.querySelector(".ef-title").value.trim(); if(title) ev.title=title;
+  const via=f.querySelector(".ef-via").value; if(via) ev.via=via;
+  const url=f.querySelector(".ef-url").value.trim(); if(url) ev.meetingUrl=url;
+  const notes=f.querySelector(".ef-notes").value.trim(); if(notes) ev.notes=notes;
+  v.events=v.events||[];
+  if(editingEv && editingEv.vacId===vacId){
+    const i=v.events.findIndex(e=>(e.id||"")===editingEv.evId);
+    if(i>=0){ ev.id=v.events[i].id; v.events[i]=ev; } else { ev.id="ev-"+vacId+"-"+Date.now(); v.events.push(ev); }
+  } else {
+    ev.id="ev-"+vacId+"-"+Date.now();
+    v.events.push(ev);
+  }
+  editingEv=null;
+  persist(); render();
+}
+function editEv(vacId, evId){
+  const v=byId(vacId); if(!v) return;
+  const ev=(v.events||[]).find(e=>(e.id||"")===evId); if(!ev) return;
+  editingEv={vacId, evId};
+  fillEvForm(vacId, ev);
+  const f=findEvForm(vacId); if(f) f.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function delEv(vacId, evId){
+  const v=byId(vacId); if(!v) return;
+  if(!confirm("Delete this event?")) return;
+  v.events=(v.events||[]).filter(e=>(e.id||"")!==evId);
+  persist(); render();
+}
+
+function renderCardEvents(v){
+  const evs=(v.events||[]).slice().sort((a,b)=>{
+    const x=parseAt(a.at)?.getTime()??Infinity;
+    const y=parseAt(b.at)?.getTime()??Infinity;
+    return x-y;
+  });
+  const now=new Date();
+  const rows=evs.map((ev,i)=>{
+    const at=parseAt(ev.at);
+    const when=at?fmtFull(at):"(no date)";
+    const dur=ev.durationMin?`${ev.durationMin}min`:"";
+    const via=ev.via||"";
+    const kindL=EKMAP[ev.kind]?.l||"";
+    const meta=[kindL,dur,via].filter(Boolean).join(" · ");
+    const url=ev.meetingUrl?`<a class="ec-btn" href="${ev.meetingUrl}" target="_blank" rel="noopener">Join ↗</a>`:"";
+    const done=at && isDone(ev,now);
+    const eid=ev.id||("idx-"+i);
+    return `<div class="evcard-row ${done?"done":""}" data-evid="${eid}">
+      <div class="ec-main">
+        <span class="ec-when">${when}${done?" · done":""}</span>
+        <span class="ec-what">${eventTitle(ev)}</span>
+        ${meta?`<span class="ec-meta">${meta}</span>`:""}
+        ${ev.notes?`<span class="ec-meta">${ev.notes.replace(/</g,"&lt;")}</span>`:""}
+      </div>
+      <div class="ec-acts">
+        ${url}
+        <button class="ec-btn ev-edit-btn" data-vacid="${v.id}" data-evid="${eid}">Edit</button>
+        <button class="ec-btn ev-del-btn" data-vacid="${v.id}" data-evid="${eid}">Delete</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  const kindOpts=EVENT_KINDS.map(k=>`<option value="${k.k}">${k.l}</option>`).join("");
+  const viaOpts=VIA_OPTIONS.map(o=>`<option value="${o}">${o||"—"}</option>`).join("");
+
+  return `<details ${evs.length?"open":""}><summary>Schedule${evs.length?` (${evs.length})`:""}</summary><div class="dbody">
+    ${rows?`<div class="evcard-list">${rows}</div>`:""}
+    <button class="ev-add-btn" data-vacid="${v.id}">+ Add event</button>
+    <div class="evform" data-vacid="${v.id}">
+      <div class="evform-grid">
+        <div><label>When *</label><input type="datetime-local" class="ef-at"></div>
+        <div><label>Duration (min)</label><input type="number" class="ef-dur" min="0" step="5" placeholder="45"></div>
+        <div><label>Kind</label><select class="ef-kind">${kindOpts}</select></div>
+        <div><label>Title (optional)</label><input type="text" class="ef-title" placeholder="HR screen"></div>
+        <div><label>Via</label><select class="ef-via">${viaOpts}</select></div>
+        <div><label>Meeting URL</label><input type="url" class="ef-url" placeholder="https://..."></div>
+        <div style="grid-column:1/-1"><label>Notes</label><textarea class="ef-notes" placeholder="Prep notes…"></textarea></div>
+      </div>
+      <div class="evform-acts">
+        <button class="iconbtn primary ef-save" data-vacid="${v.id}">Save</button>
+        <button class="iconbtn ef-cancel" data-vacid="${v.id}">Cancel</button>
+      </div>
+    </div>
+  </div></details>`;
+}
+
+// ---------- render ----------
+function scoreColor(s){ if(s==null)return "var(--ink-faint)"; if(s>=82)return "var(--gold)"; if(s>=75)return "var(--green)"; if(s>=66)return "var(--blue)"; if(s>=55)return "var(--gold-soft)"; return "var(--red)"; }
+function ssColor(v){ if(v>=85)return "var(--green)"; if(v>=72)return "var(--gold)"; if(v>=60)return "var(--blue)"; if(v>=50)return "var(--gold-soft)"; return "var(--red)"; }
+function ssCell(k,label,val){ return `<div class="ss"><div class="k">${label}</div><div class="v"><div class="vbar"><i style="width:${val}%;background:${ssColor(val)}"></i></div><span class="num">${val}</span></div></div>`; }
+
+let showAllStages=false;
+function render(){
+  const rows0=state.data;
+  const counts={}; STAGES.forEach(s=>counts[s.k]=0);
+  rows0.forEach(v=>{ if(counts[v.status]!=null) counts[v.status]++; });
+
+  const visible=STAGES.filter(s=>showAllStages||counts[s.k]>0||stageFilter===s.k);
+  const hiddenCount=STAGES.length-visible.length;
+  const wt=n=>Math.sqrt(n+1);
+  const totalShown=rows0.length-(counts.disliked||0); // Total excludes disliked (they're hidden by default)
+  const totalW=wt(totalShown);
+  $("funnel").innerHTML=
+    `<div class="fcell ${stageFilter==='all'?'active':''}" data-stage="all" style="flex:${totalW};border-top-color:var(--gold)"><div class="fnum">${totalShown}</div><div class="flbl">Total</div></div>`+
+    visible.map(s=>{
+      const ag=ACTIVE_STAGES.has(s.k)?"fcell-active":"";
+      return `<div class="fcell ${stageFilter===s.k?'active':''} ${ag}" data-stage="${s.k}" style="flex:${wt(counts[s.k])};border-top-color:${s.c}"><div class="fnum" style="color:${s.c}">${counts[s.k]}</div><div class="flbl">${s.l}</div></div>`;
+    }).join("")+
+    (hiddenCount?`<div class="fcell fcell-more" id="show-more-stages" style="flex:.6"><div class="fnum">+${hiddenCount}</div><div class="flbl">More</div></div>`:"");
+  $("funnel").querySelectorAll(".fcell").forEach(c=>c.onclick=()=>{
+    if(c.id==="show-more-stages"){ showAllStages=true; render(); return; }
+    stageFilter=c.dataset.stage;
+    render();
+  });
+
+  renderSchedule();
+
+  let rows=rows0.slice();
+  if(stageFilter==="all") rows=rows.filter(v=>v.status!=="disliked"); // hide disliked from default view
+  else rows=rows.filter(v=>v.status===stageFilter);
+  if(platFilter!=="all") rows=rows.filter(v=>v.platform===platFilter);
+  if(query){ const q=query.toLowerCase(); rows=rows.filter(v=>((v.co||"")+" "+(v.role||"")).toLowerCase().includes(q)); }
+  rows.sort((a,b)=> sortBy==="score" ? (b.score||0)-(a.score||0) : ((STMAP[a.status]?.i??99)-(STMAP[b.status]?.i??99))||((b.score||0)-(a.score||0)));
+
+  $("count").textContent=rows.length+" shown";
+  const grid=$("grid");
+  if(rows0.length===0){
+    grid.innerHTML=`<div class="empty"><h3>No data loaded</h3><p>Your roles live in <code>vacancies.json</code>. Click <b>📂 Open data file</b> and pick it — or, if you're viewing inside Claude, download <code>job-search-hq.html</code> + <code>vacancies.json</code> together and open them locally.</p><button class="iconbtn primary" onclick="openDataFile()">📂 Open data file</button></div>`;
+    return;
+  }
+  grid.innerHTML=rows.map(card).join("");
+  document.querySelectorAll(".statussel").forEach(s=>s.onchange=()=>setStatus(s.dataset.id,s.value));
+  document.querySelectorAll(".mynotes").forEach(t=>t.onchange=()=>setNotes(t.dataset.id,t.value));
+  document.querySelectorAll(".cp").forEach(el=>el.onclick=()=>{ const t=decodeURIComponent(el.dataset.copy); navigator.clipboard?.writeText(t).then(()=>{const o=el.textContent;el.textContent="copied ✓";setTimeout(()=>el.textContent=o,1300);}).catch(()=>{}); });
+  document.querySelectorAll(".ev-add-btn").forEach(b=>b.onclick=()=>showEvForm(b.dataset.vacid));
+  document.querySelectorAll(".ef-cancel").forEach(b=>b.onclick=()=>hideEvForm(b.dataset.vacid));
+  document.querySelectorAll(".ef-save").forEach(b=>b.onclick=()=>saveEvForm(b.dataset.vacid));
+  document.querySelectorAll(".ev-edit-btn").forEach(b=>b.onclick=()=>editEv(b.dataset.vacid,b.dataset.evid));
+  document.querySelectorAll(".ev-del-btn").forEach(b=>b.onclick=()=>delEv(b.dataset.vacid,b.dataset.evid));
+  document.querySelectorAll(".nope-btn").forEach(b=>b.onclick=()=>setStatus(b.dataset.id,"disliked"));
+}
+
+function card(v){
+  const st=STMAP[v.status]||STAGES[0];
+  const sel=STAGES.map(s=>`<option value="${s.k}" ${s.k===v.status?"selected":""}>${s.l}</option>`).join("");
+  const un=v.userNotes||"";
+  const cv=v.cv;
+  const hasSS=v.ss&&typeof v.ss.tech==="number";
+  return `<article class="vac ${v.status==='disliked'?'is-disliked':''}" data-id="${v.id}" style="border-left-color:${st.c}">
+    <div class="vac-top">
+      <div class="scorebox"><div class="score" style="color:${scoreColor(v.score)}">${v.score==null?"—":v.score}</div><div class="scorelbl">score</div></div>
+      <div class="head">
+        <div class="toprow"><span class="plat ${v.platform}">${v.platform}</span><span class="co">${v.co}</span></div>
+        <h2><a href="${v.url}" target="_blank" rel="noopener">${v.role} ↗</a></h2>
+        <div class="meta">
+          ${v.isNew?'<span class="tag new">★ NEW</span>':""}
+          <span class="tag">${v.loc||""}</span>
+          <span class="tag sal">${v.salary||"—"}</span>
+          ${v.voice?'<span class="tag voice">◉ VOICE — use Voice CV</span>':""}
+        </div>
+      </div>
+      <div class="ctrlcol">
+        <div class="stbadge" style="background:${st.c};color:#0c0b0a">${st.l.toUpperCase()}</div>
+        <select class="statussel" data-id="${v.id}">${sel}</select>
+        ${v.chat?`<a class="chatlink" href="${v.chat}" target="_blank" rel="noopener">Open HR chat ↗</a>`:""}
+        ${v.status!=='disliked'?`<button class="nope-btn" data-id="${v.id}" title="Mark as personally disliked — hidden from default view">✕ Nope</button>`:""}
+      </div>
+    </div>
+    ${hasSS?`<div class="subscores">${SS_KEYS.map(([k,l])=>ssCell(k,l,v.ss[k])).join("")}</div>`:""}
+    ${v.statusDetail?`<div class="statusdetail">${v.statusDetail}</div>`:""}
+    ${renderCardEvents(v)}
+    <details><summary>Assessment</summary><div class="dbody">
+      <div class="cols">
+        <div class="pm plus"><h4>Pluses</h4><ul>${(v.plus||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div class="pm minus"><h4>Minuses</h4><ul>${(v.minus||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      </div>
+      ${v.summary?`<div class="summary-line"><span class="lbl">What you'd do</span>${v.summary}</div>`:""}
+    </div></details>
+    ${cv?`<details><summary>CV tailoring</summary><div class="dbody">
+      <div class="cvrow"><span class="cvtag var">CV: ${cv.variant}</span><span class="cvtag ${cv.verdict}">${cv.verdict==="asis"?"SEND AS-IS":cv.verdict==="light"?"LIGHT TWEAK":"REAL TAILOR"}</span></div>
+      <ul class="changes">${cv.changes.map(c=>`<li class="${c.t||""}">${c.x}</li>`).join("")}</ul>
+      ${cv.snippet?`<div class="snippet"><div class="sh"><span>${cv.snippet.label}</span><span class="cp" data-copy="${encodeURIComponent(cv.snippet.text)}">copy ⧉</span></div><pre>${cv.snippet.text}</pre></div>`:""}
+    </div></details>`:""}
+    ${(v.altLinks&&v.altLinks.length)?`<details><summary>Other sources<span class="al-count">${v.altLinks.length} link${v.altLinks.length===1?"":"s"}</span></summary><div class="dbody"><div class="altlinks">${v.altLinks.map(a=>{const plat=a.platform||"Other"; const lbl=a.label||plat; let host=""; try{host=new URL(a.url).hostname.replace(/^www\./,"");}catch(e){host=a.url;} return `<a class="altlink ${plat}" href="${a.url}" target="_blank" rel="noopener"><span class="albl"><span>${lbl}</span><span>↗</span></span><span class="altdomain">${host}</span></a>`;}).join("")}</div></div></details>`:""}
+    ${v.note?`<details><summary>DOU application note</summary><div class="dbody"><div class="noteblock"><div class="sh"><span>paste into “Напишіть трохи про себе…”</span><span class="cp" data-copy="${encodeURIComponent(v.note)}">copy ⧉</span></div><pre>${v.note}</pre></div></div></details>`:""}
+    <details><summary>My notes</summary><div class="dbody"><textarea class="mynotes" data-id="${v.id}" placeholder="Your private notes — interview prep, follow-up dates, contacts…">${un}</textarea></div></details>
+  </article>`;
+}
+
+// ---------- header controls ----------
+$("themeBtn").onclick=()=>{ theme=theme==="dark"?"light":"dark"; Store.set("jobsearch:theme",theme); applyTheme(); };
+$("addBtn").onclick=()=>$("addpanel").classList.toggle("show");
+$("f-cancel").onclick=()=>$("addpanel").classList.remove("show");
+$("openBtn").onclick=openDataFile;
+$("saveBtn").onclick=saveData;
+$("f-add").onclick=()=>{
+  const co=$("f-co").value.trim(), role=$("f-role").value.trim();
+  if(!co||!role){ alert("Company and role are required."); return; }
+  const sc=$("f-score").value;
+  state.data.unshift({_userAdded:true,id:"user-"+Date.now(),co,role,
+    url:$("f-url").value.trim()||"#",platform:$("f-plat").value,status:$("f-status").value,
+    score: sc===""?null:Math.max(0,Math.min(100,+sc)),
+    salary:$("f-sal").value.trim()||"—",loc:$("f-loc").value.trim()||"",
+    tier:"",plus:[],minus:[],summary:"",statusDetail:"Added from interface.",cv:null});
+  persist();
+  ["f-co","f-role","f-url","f-score","f-sal","f-loc"].forEach(i=>$(i).value="");
+  $("addpanel").classList.remove("show"); render();
+};
+document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-sort]").forEach(x=>x.classList.remove("on"));b.classList.add("on");sortBy=b.dataset.sort;render();});
+document.querySelectorAll("[data-plat]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-plat]").forEach(x=>x.classList.remove("on"));b.classList.add("on");platFilter=b.dataset.plat;render();});
+$("search").oninput=e=>{query=e.target.value;render();};
+
+init();
+</script>
+</body>
+</html>

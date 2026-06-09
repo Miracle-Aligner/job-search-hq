@@ -1,0 +1,33 @@
+{
+  "name": "Alex Rivera",
+  "title": "AI Engineer — LLM & voice systems",
+  "summary": "AI engineer with ~3 years of production experience building LLM agents and real-time voice pipelines.",
+  "experienceYears": 3,
+  "education": [
+    { "degree": "BSc, Computer Science", "institution": "Example State University", "year": 2021 }
+  ],
+  "targetRole": "AI / LLM / Voice Engineer",
+  "targetComp": { "currency": "USD", "monthlyMin": 4000, "monthlyMax": 7000, "note": "Open on equity-heavy early-stage." },
+  "location": { "base": "Remote", "timezones": ["EU", "UK"], "relocate": false },
+  "strengths": [
+    "Multi-provider LLM orchestration",
+    "Agentic tool-calling, async Python",
+    "LLM-as-judge evaluation",
+    "RAG (vector DBs, embeddings)",
+    "Real-time voice (ASR/TTS) pipelines"
+  ],
+  "gaps": [
+    "Heavy fine-tuning (LoRA/QLoRA/PEFT)",
+    "Classic recsys / ranking / search",
+    "5+ yr senior-SWE bars",
+    "Non-Python backends (Node/TS, Go, Java)"
+  ],
+  "languages": [
+    { "name": "English", "level": "B2" },
+    { "name": "Spanish", "level": "native" }
+  ],
+  "cvVariants": [
+    { "key": "LLM", "label": "Backend / LLM / agent roles", "file": "profile/cv/example-cv.md" },
+    { "key": "VOICE", "label": "ASR/TTS / voice-bot roles", "file": "profile/cv/example-cv.md" }
+  ]
+}
