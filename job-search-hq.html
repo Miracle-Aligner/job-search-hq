@@ -235,6 +235,25 @@
   .evform input,.evform select,.evform textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:6px 9px;border-radius:3px;font-size:12.5px;font-family:"Hanken Grotesk",sans-serif}
   .evform textarea{min-height:44px;resize:vertical;font-family:"Hanken Grotesk",sans-serif}
   .evform-acts{margin-top:11px;display:flex;gap:8px}
+  /* tabs (M6) */
+  .tabs{display:flex;gap:2px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+  .tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-dim);font-family:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+  .tab[aria-selected="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+  .tab:hover{color:var(--ink)}
+  .tab-badge{display:inline-block;min-width:15px;padding:0 5px;margin-left:4px;border-radius:8px;background:var(--gold);color:var(--bg);font-size:10px;font-weight:700;line-height:15px;text-align:center;vertical-align:middle}
+  .tab-badge:empty{display:none}
+  #tab-board{margin-top:10px}
+  #tab-schedule .schedule{margin-top:14px}
+  .ev-empty{padding:24px;text-align:center;color:var(--ink-faint)}
+  /* interview-prep block on a card event */
+  .ec-prep{margin-top:6px}
+  .ec-prep>summary{cursor:pointer;color:var(--gold-soft);font-size:11px}
+  .ec-prep .prep-hd{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+  .ec-prep .prep-body{white-space:pre-wrap;font-size:12px;color:var(--ink-dim);margin-top:4px;padding:10px;background:rgba(0,0,0,.14);border:1px solid var(--line);border-radius:5px}
+  .prep-flag{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+  /* keyboard focus */
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .fcell:focus-visible,.evrow:focus-visible{outline:2px solid var(--gold);outline-offset:2px;transform:none}
 </style>
 </head>
 <body>
@@ -256,7 +275,6 @@
       </div>
     </div>
 
-    <div class="funnel" id="funnel"></div>
     <div id="addpanel">
       <h3>Add a vacancy</h3>
       <div class="formgrid">
@@ -276,22 +294,33 @@
     </div>
   </header>
 
-  <section class="schedule hidden" id="schedule">
-    <div class="schedule-hd"><h3>Schedule</h3><span class="ev-count" id="ev-count"></span></div>
-    <div class="evlist" id="evlist"></div>
-  </section>
-
-  <div class="controls">
-    <input class="search" id="search" placeholder="search company / role…">
-    <span class="ctl-label">Sort</span>
-    <button class="btn on" data-sort="status">Pipeline</button>
-    <button class="btn" data-sort="score">Score</button>
-    <span class="ctl-label">Platform</span>
-    <span id="platbtns"></span>
-    <span class="count" id="count"></span>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" id="tab-board-btn" role="tab" aria-selected="true" aria-controls="tab-board" tabindex="0">Board</button>
+    <button class="tab" id="tab-schedule-btn" role="tab" aria-selected="false" aria-controls="tab-schedule" tabindex="-1">Schedule <span class="tab-badge" id="tab-sched-badge"></span></button>
   </div>
 
-  <div id="grid"></div>
+  <section id="tab-board" role="tabpanel" aria-labelledby="tab-board-btn">
+    <div class="funnel" id="funnel"></div>
+
+    <div class="controls">
+      <input class="search" id="search" placeholder="search company / role…" aria-label="Search company or role">
+      <span class="ctl-label">Sort</span>
+      <button class="btn on" data-sort="status" title="Group cards by hiring stage, in funnel order: To apply → Applied → HR → Tech → Final → Offer">Stage</button>
+      <button class="btn" data-sort="score" title="Sort by overall score, highest first">Score</button>
+      <span class="ctl-label">Platform</span>
+      <span id="platbtns"></span>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div id="grid"></div>
+  </section>
+
+  <section id="tab-schedule" role="tabpanel" aria-labelledby="tab-schedule-btn" class="hidden">
+    <div class="schedule" id="schedule">
+      <div class="schedule-hd"><h3>Schedule</h3><span class="ev-count" id="ev-count"></span></div>
+      <div class="evlist" id="evlist"></div>
+    </div>
+  </section>
 
   <footer>
     <h3>Data file · how reading & writing works</h3>
@@ -1149,13 +1178,46 @@ function updateSourceLabel(){ $("srclabel").innerHTML="data source: <b>"+state.s
 let flashTimer;
 function flash(msg){ const f=$("flash"); f.textContent=msg; f.classList.add("show"); clearTimeout(flashTimer); flashTimer=setTimeout(()=>f.classList.remove("show"),1600); }
 
+// ---------- tabs + live clock ----------
+function showTab(name){
+  ["board","schedule"].forEach(t=>{
+    const btn=$("tab-"+t+"-btn"), panel=$("tab-"+t);
+    const on=(t===name);
+    if(btn){ btn.setAttribute("aria-selected", on?"true":"false"); btn.tabIndex=on?0:-1; }
+    if(panel) panel.classList.toggle("hidden", !on);
+  });
+}
+function wireTabs(){
+  const tabs=[...document.querySelectorAll('.tabs [role="tab"]')];
+  tabs.forEach((btn,i)=>{
+    btn.onclick=()=>showTab(btn.id.replace("tab-","").replace("-btn",""));
+    btn.onkeydown=e=>{                                              // ARIA tabs keyboard pattern
+      let j=null;
+      if(e.key==="ArrowRight"||e.key==="ArrowDown") j=(i+1)%tabs.length;
+      else if(e.key==="ArrowLeft"||e.key==="ArrowUp") j=(i-1+tabs.length)%tabs.length;
+      else if(e.key==="Home") j=0;
+      else if(e.key==="End") j=tabs.length-1;
+      if(j!=null){ e.preventDefault(); tabs[j].focus(); tabs[j].click(); }
+    };
+  });
+}
+let _clockTimer=null;
+function startClock(){
+  if(_clockTimer) return;
+  _clockTimer=setInterval(()=>renderSchedule(), 60000);            // roll day/now buckets over without a reload
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) renderSchedule(); });
+  window.addEventListener("focus",()=>renderSchedule());
+}
+
 async function init(){
   if(!window.storage) Store.useMem=true;
   applyConfig();
   const t=await Store.get("jobsearch:theme"); theme=t||APP.theme||"dark"; applyTheme();
   buildStatusOptions();
   buildPlatformFilter();
+  wireTabs(); showTab("board");
   await loadData();
+  startClock();
 }
 
 async function loadData(){
@@ -1339,8 +1401,6 @@ let laterExpanded=false;
 function renderSchedule(){
   const lane=$("schedule"); if(!lane) return;
   const items=collectEvents();
-  if(!items.length){ lane.classList.add("hidden"); return; }
-  lane.classList.remove("hidden");
 
   const groups={}; BUCKET_ORDER.forEach(b=>groups[b]=[]);
   items.forEach(it=>{ if(groups[it.bucket]) groups[it.bucket].push(it); });
@@ -1351,6 +1411,9 @@ function renderSchedule(){
   if(groups.overdue.length) parts.push(groups.overdue.length+" overdue");
   if(groups.later.length) parts.push(groups.later.length+" later");
   $("ev-count").textContent=parts.join(" · ");
+  const badge=$("tab-sched-badge"); if(badge) badge.textContent=upcoming?String(upcoming):"";
+
+  if(!items.length){ $("evlist").innerHTML=`<div class="ev-empty">No upcoming events. Schedule one from a card's <b>Schedule</b> section.</div>`; return; }
 
   const row=it=>{
     const ev=it.ev, v=it.vac;
@@ -1361,12 +1424,13 @@ function renderSchedule(){
     const kindL=EKMAP[ev.kind]?.l||"";
     const mu=safeUrl(ev.meetingUrl);
     const join=mu?`<a class="join" href="${esc(mu)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Join ↗</a>`:"";
-    return `<div class="evrow ${it.bucket}" data-vacid="${esc(v.id)}">
+    const prepFlag=ev.prep?` · <span class="prep-flag">prep ✓</span>`:"";
+    return `<div class="evrow ${it.bucket}" data-vacid="${esc(v.id)}" role="button" tabindex="0" aria-label="${esc(v.co)} — ${esc(eventTitle(ev))}, ${esc(tl)}">
       <div class="ev-time"><span class="ev-bucket">${bl}</span>${tl}</div>
       <div class="ev-body">
         <span class="ev-co">${esc(v.co)}</span>
         <span class="ev-title">${esc(eventTitle(ev))}</span>
-        <span class="ev-meta">${kindL}${dur}${via}</span>
+        <span class="ev-meta">${kindL}${dur}${via}${prepFlag}</span>
       </div>
       <div class="ev-actions">${join}</div>
     </div>`;
@@ -1386,12 +1450,14 @@ function renderSchedule(){
   $("evlist").innerHTML=html;
   $("evlist").querySelectorAll(".evrow").forEach(r=>{
     r.onclick=()=>jumpToCard(r.dataset.vacid);
+    r.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); jumpToCard(r.dataset.vacid); } };
   });
   const tog=$("later-toggle"); if(tog) tog.onclick=()=>{ laterExpanded=!laterExpanded; renderSchedule(); };
 }
 
 function jumpToCard(vacId){
   const v=byId(vacId); if(!v) return;
+  showTab("board");
   let changed=false;
   if(platFilter!=="all" && v.platform!==platFilter){
     platFilter="all";
@@ -1485,7 +1551,7 @@ function renderCardEvents(v){
     const url=mu?`<a class="ec-btn" href="${esc(mu)}" target="_blank" rel="noopener">Join ↗</a>`:"";
     const done=at && isDone(ev,now);
     const eid=ev.id||("idx-"+i);
-    const prep=ev.prep?`<details class="prep"><summary>Interview prep</summary><div class="prep-body">${sanitizeRich(ev.prep)}</div></details>`:"";
+    const prep=ev.prep?`<details class="ec-prep"><summary>Interview prep</summary><div class="prep-hd"><span class="cp prep-copy" data-copy="${encodeURIComponent(ev.prep)}">copy ⧉</span></div><div class="prep-body">${esc(ev.prep)}</div></details>`:"";
     return `<div class="evcard-row ${done?"done":""}" data-evid="${esc(eid)}">
       <div class="ec-main">
         <span class="ec-when">${when}${done?" · done":""}</span>
@@ -1543,16 +1609,20 @@ function render(){
   const totalShown=rows0.length-(counts.disliked||0); // Total excludes disliked (they're hidden by default)
   const totalW=wt(totalShown);
   $("funnel").innerHTML=
-    `<div class="fcell ${stageFilter==='all'?'active':''}" data-stage="all" style="flex:${totalW};border-top-color:var(--gold)"><div class="fnum">${totalShown}</div><div class="flbl">Total</div></div>`+
+    `<div class="fcell ${stageFilter==='all'?'active':''}" data-stage="all" role="button" tabindex="0" aria-label="Show all (${totalShown})" style="flex:${totalW};border-top-color:var(--gold)"><div class="fnum">${totalShown}</div><div class="flbl">Total</div></div>`+
     visible.map(s=>{
       const ag=ACTIVE_STAGES.has(s.k)?"fcell-active":"";
-      return `<div class="fcell ${stageFilter===s.k?'active':''} ${ag}" data-stage="${s.k}" style="flex:${wt(counts[s.k])};border-top-color:${s.c}"><div class="fnum" style="color:${s.c}">${counts[s.k]}</div><div class="flbl">${s.l}</div></div>`;
+      return `<div class="fcell ${stageFilter===s.k?'active':''} ${ag}" data-stage="${s.k}" role="button" tabindex="0" aria-label="Filter to ${s.l} (${counts[s.k]})" style="flex:${wt(counts[s.k])};border-top-color:${s.c}"><div class="fnum" style="color:${s.c}">${counts[s.k]}</div><div class="flbl">${s.l}</div></div>`;
     }).join("")+
-    (hiddenCount?`<div class="fcell fcell-more" id="show-more-stages" style="flex:.6"><div class="fnum">+${hiddenCount}</div><div class="flbl">More</div></div>`:"");
-  $("funnel").querySelectorAll(".fcell").forEach(c=>c.onclick=()=>{
+    (hiddenCount?`<div class="fcell fcell-more" id="show-more-stages" role="button" tabindex="0" aria-label="Show ${hiddenCount} more stages" style="flex:.6"><div class="fnum">+${hiddenCount}</div><div class="flbl">More</div></div>`:"");
+  const fcellAct=c=>{
     if(c.id==="show-more-stages"){ showAllStages=true; render(); return; }
     stageFilter=c.dataset.stage;
     render();
+  };
+  $("funnel").querySelectorAll(".fcell").forEach(c=>{
+    c.onclick=()=>fcellAct(c);
+    c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fcellAct(c); } };
   });
 
   renderSchedule();
