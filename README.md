@@ -82,6 +82,18 @@ market** (DOU, Djinni). All of that is configurable — see
 | Scaffold a fresh, empty board | `python3 scripts/init.py` |
 | Regenerate the synthetic demo | `python3 scripts/make_demo.py` |
 
+## Use as a Claude Code plugin
+
+The skills ship as a Claude Code plugin (manifest at
+[`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)) so you can install
+them instead of copying `.claude/skills/` by hand — add this repo as a plugin
+source in Claude Code and enable **`job-search-hq`**. When working *inside* the
+repo the skills are already available as project skills.
+
+Skills: `build-profile` · `ingest-cv` · `add-vacancy` · `refresh-listings` ·
+`recheck-statuses` · `update-status` · `interview-prep` · `cover-letter` ·
+`add-source`.
+
 ## Privacy
 
 Your real board, profile, and CVs **never enter git** — they're gitignored and

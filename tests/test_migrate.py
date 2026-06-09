@@ -40,6 +40,21 @@ class Migrate(unittest.TestCase):
             doc = json.loads(p.read_text())
             self.assertEqual(vacancies_of(doc), [{"id": "z"}])
 
+    def test_note_renamed_to_cover_letter(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self._write(d, [{"id": "a", "note": "hi"}])
+            migrate.migrate_file(p)
+            v = vacancies_of(json.loads(p.read_text()))[0]
+            self.assertEqual(v.get("coverLetter"), "hi")
+            self.assertNotIn("note", v)
+
+    def test_existing_cover_letter_not_clobbered(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self._write(d, [{"id": "a", "note": "old", "coverLetter": "keep"}])
+            migrate.migrate_file(p)
+            v = vacancies_of(json.loads(p.read_text()))[0]
+            self.assertEqual(v["coverLetter"], "keep")
+
 
 if __name__ == "__main__":
     unittest.main()

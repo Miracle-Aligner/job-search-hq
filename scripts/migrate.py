@@ -29,14 +29,21 @@ def migrate_file(path: Path) -> str:
     doc = normalize(raw)
     prev = doc.get("schemaVersion")
     doc["schemaVersion"] = SCHEMA_VERSION
-    # --- future field migrations go here, branching on `prev` ---
+    # Field migration: note → coverLetter (idempotent; leaves an existing
+    # coverLetter untouched). The viewer still reads legacy `note`.
+    renamed = 0
+    for v in vacancies_of(doc):
+        if isinstance(v, dict) and "note" in v and "coverLetter" not in v:
+            v["coverLetter"] = v.pop("note")
+            renamed += 1
     save_board(doc, path)
     n = len(vacancies_of(doc))
+    extra = f", {renamed} note→coverLetter" if renamed else ""
     if was_legacy:
-        return f"{path.name}: v1 array → v2 envelope ({n} entries)"
+        return f"{path.name}: v1 array → v2 envelope ({n} entries{extra})"
     if prev != SCHEMA_VERSION:
-        return f"{path.name}: schemaVersion {prev!r} → {SCHEMA_VERSION} ({n} entries)"
-    return f"{path.name}: already v{SCHEMA_VERSION} ({n} entries) — rewritten canonically"
+        return f"{path.name}: schemaVersion {prev!r} → {SCHEMA_VERSION} ({n} entries{extra})"
+    return f"{path.name}: already v{SCHEMA_VERSION} ({n} entries{extra}) — rewritten canonically"
 
 
 def main(argv: list[str] | None = None) -> int:

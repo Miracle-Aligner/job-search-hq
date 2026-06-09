@@ -19,7 +19,7 @@ description: >
 3. **Find alt-source links** on other platforms.
 4. **Assess** against `profile/candidate.md`; score via `scripts/score.py compute`.
 5. **Preview + confirm** with the user.
-6. **Append** to `data/vacancies.json` → `python3 scripts/validate.py` → `python3 scripts/bake.py`.
+6. **Append** to `data/vacancies.json` (the v2 envelope's `vacancies[]`) → `python3 scripts/validate.py` → `python3 scripts/build.py --real`.
 
 ## Modes
 
@@ -46,7 +46,9 @@ must-have / nice-to-have.
 
 ## Step 1B — find alt-source links
 
-Build an `altLinks` array of 1–4 entries on **other** platforms. Schema:
+**Skip this whole step if `config/sources.json` has `"crossLink": false`** (the user wants only
+the links they gave — no alt-source lookup, no `altLinks`). Otherwise build an `altLinks` array
+of 1–4 entries on **other** platforms. Schema:
 
 ```jsonc
 "altLinks": [
@@ -99,7 +101,8 @@ Read `profile/candidate.md` first. Then for each vacancy, populate:
 - **`cv`** — `{variant, verdict, changes[], snippet}`. `variant`: `LLM` (default) or `VOICE`.
   `verdict`: `asis` / `light` / `real`. `changes`: concrete CV edits. `snippet`: paste-ready
   text or `null`.
-- **`note`** — short application blurb (DOU-style), only if the user asks for one.
+- **`coverLetter`** — a tailored cover letter / application blurb, only if the user asks (or run
+  `/cover-letter` later). The legacy field `note` is still read by the viewer.
 - **`status`**: default `to_apply` unless the user states otherwise (e.g. `watch`).
 - **`isNew: true`**.
 
@@ -123,9 +126,10 @@ Failed (manual follow-up):
 Ad-hoc runs: ask **"Add these N roles?"** Wait for approval. Bulk runs invoked from
 `/refresh-listings` operate with pre-approval — just append.
 
-## Step 4 — append, validate, bake
+## Step 4 — append, validate, build
 
-`data/vacancies.json` is a JSON array. Append new objects with the existing schema.
+`data/vacancies.json` is a v2 envelope (`{schemaVersion: 2, vacancies: [...]}`) — append new
+objects to its `vacancies[]` array (see `scripts/board.py` helpers). Keep the existing schema.
 
 - **`id`** — short kebab-case slug (`appflame`, or `djinni-820717` for Djinni's numeric id).
   Don't duplicate an existing `id`; if the role already exists, update in place.
@@ -135,11 +139,11 @@ Then **always**:
 
 ```bash
 python3 scripts/validate.py        # exit 1 on schema issues
-python3 scripts/bake.py            # refresh the JSON block embedded in job-search-hq.html
+python3 scripts/build.py --real    # refresh the gitignored file:// snapshot (never the committed demo)
 ```
 
-Skipping validate is a bug (schema drift creeps in silently). Skipping bake is a bug (the HTML
-shows stale data when opened via `file://`).
+Skipping validate is a bug (schema drift creeps in silently). Skipping the build is a bug (your
+local `file://` snapshot shows stale data; served `api` mode reloads on its own).
 
 ## Edge cases
 
