@@ -21,6 +21,7 @@ Stops on Ctrl-C. No third-party deps.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import http.server
 import json
 import shutil
@@ -46,6 +47,11 @@ from validate import validate_document  # noqa: E402
 DEFAULT_PORT = 8765
 ENTRY_PATH = "/job-search-hq.html"
 API_PATH = "/api/vacancies"
+
+
+def _etag(body: bytes) -> str:
+    """Content hash for optimistic concurrency (GET sends it, PUT checks If-Match)."""
+    return '"' + hashlib.sha1(body).hexdigest()[:16] + '"'
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -86,9 +92,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if errors:
             self.send_error(400, "schema validation failed: " + "; ".join(errors[:3]))
             return
+        if_match = self.headers.get("If-Match")
+        if if_match:
+            try:
+                current = _etag(JSON_PATH.read_bytes())
+            except FileNotFoundError:
+                current = None
+            if current is not None and if_match != current:
+                self.send_error(409, "board changed on disk since you loaded it; reload to merge")
+                return
         self._atomic_write(doc)
         self._rebake_local()
         self.send_response(204)
+        self.send_header("ETag", _etag(JSON_PATH.read_bytes()))
         self.end_headers()
 
     # ----- helpers -----
@@ -114,6 +130,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("ETag", _etag(body))
         self.end_headers()
         self.wfile.write(body)
 

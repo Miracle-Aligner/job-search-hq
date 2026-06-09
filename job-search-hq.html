@@ -718,14 +718,52 @@ const wrap=arr=>({schemaVersion:SCHEMA_VERSION,vacancies:arr});
 const CFG=(()=>{ try{ return JSON.parse(document.getElementById("app-config")?.textContent||"{}"); }catch(e){ return {}; } })();
 const APP=CFG.app||{};
 
-// ---------- storage wrapper (autosave backup) ----------
+// ---------- escaping & link sanitization (untrusted vacancy text → DOM) ----------
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function safeUrl(u){
+  if(u==null) return "";
+  const s=String(u).trim();
+  if(/^(https?:|mailto:)/i.test(s)) return s;        // explicit safe schemes
+  if(/^[a-z][a-z0-9+.\-]*:/i.test(s)) return "#";    // any other scheme (javascript:, data:, vbscript:…) → neutralize
+  return s;                                          // schemeless / relative / #fragment
+}
+const RICH_TAGS={B:1,STRONG:1,I:1,EM:1,U:1,CODE:1,BR:1,SPAN:1,SMALL:1,A:1};
+function sanitizeRich(html){ // statusDetail is the one field allowed light formatting
+  const tpl=document.createElement("template");
+  tpl.innerHTML=String(html==null?"":html);
+  (function walk(node){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===8){ n.remove(); return; }                     // comments
+      if(n.nodeType!==1) return;                                     // keep text nodes
+      if(!RICH_TAGS[n.tagName]){ n.replaceWith(document.createTextNode(n.textContent||"")); return; }
+      [...n.attributes].forEach(a=>{
+        if(n.tagName==="A" && a.name.toLowerCase()==="href") n.setAttribute("href",safeUrl(a.value));
+        else n.removeAttribute(a.name);
+      });
+      if(n.tagName==="A"){ n.setAttribute("target","_blank"); n.setAttribute("rel","noopener"); }
+      walk(n);
+    });
+  })(tpl.content);
+  return tpl.innerHTML;
+}
+
+// ---------- storage wrapper: window.storage (Claude preview) → localStorage → memory ----------
 const Store={mem:{},useMem:false,
-  async get(k){ if(this.useMem) return this.mem[k]??null; try{const r=await window.storage.get(k,false);return r?r.value:null;}catch(e){return null;} },
-  async set(k,v){ if(this.useMem){this.mem[k]=v;return;} try{await window.storage.set(k,v,false);}catch(e){this.useMem=true;this.mem[k]=v;} }
+  _ls(){ try{ return window.localStorage; }catch(e){ return null; } },
+  async get(k){
+    if(window.storage && !this.useMem){ try{ const r=await window.storage.get(k,false); return r?r.value:null; }catch(e){} }
+    const ls=this._ls(); if(ls){ try{ return ls.getItem(k); }catch(e){} }
+    return this.mem[k]??null;
+  },
+  async set(k,v){
+    if(window.storage && !this.useMem){ try{ await window.storage.set(k,v,false); return; }catch(e){ this.useMem=true; } }
+    const ls=this._ls(); if(ls){ try{ ls.setItem(k,v); return; }catch(e){} }
+    this.mem[k]=v;                                    // last resort (no persistence)
+  }
 };
 
 // ---------- app state ----------
-const state={data:[],fileHandle:null,source:"—",mode:"local"};
+const state={data:[],fileHandle:null,source:"—",mode:"local",etag:null};
 // mode:
 //   "api"      — scripts/serve.py is up; PUT /api/vacancies on every change
 //   "file"     — File System Access handle connected; write through it
@@ -758,6 +796,7 @@ async function loadData(){
       const r=await fetch("/api/vacancies",{cache:"no-store"});
       if(r.ok){
         state.data=unwrap(await r.json());
+        state.etag=r.headers.get("ETag");
         state.source="/api/vacancies (live auto-save)";
         state.mode="api";
         return afterLoad();
@@ -798,12 +837,14 @@ async function persist(){
   await Store.set("jobsearch:data", JSON.stringify(state.data));         // always autosave to localStorage
   if(state.mode==="api"){                                                // PUT to scripts/serve.py
     try{
-      const r=await fetch("/api/vacancies",{
-        method:"PUT",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(wrap(state.data)),
-      });
-      if(r.ok){ flash("Saved ✓"); }
+      const headers={"Content-Type":"application/json"};
+      if(state.etag) headers["If-Match"]=state.etag;                    // optimistic concurrency
+      const r=await fetch("/api/vacancies",{ method:"PUT", headers, body:JSON.stringify(wrap(state.data)) });
+      if(r.ok){ state.etag=r.headers.get("ETag")||state.etag; flash("Saved ✓"); }
+      else if(r.status===409){
+        flash("⚠ Changed on disk");
+        if(confirm("This board changed on disk (e.g. a skill edited it) since you loaded it. Reload to get the latest? Your last unsaved change will be lost.")) location.reload();
+      }
       else{ flash("Save failed: "+r.status); console.warn("PUT",r.status,await r.text()); }
     }catch(e){
       console.warn("API save failed:",e);
@@ -938,14 +979,15 @@ function renderSchedule(){
     const tl=bucketTimeLabel(it.bucket,it.at);
     const bl=BUCKET_LABEL[it.bucket];
     const dur=ev.durationMin?` · ${ev.durationMin}min`:"";
-    const via=ev.via?` · ${ev.via}`:"";
+    const via=ev.via?` · ${esc(ev.via)}`:"";
     const kindL=EKMAP[ev.kind]?.l||"";
-    const join=ev.meetingUrl?`<a class="join" href="${ev.meetingUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Join ↗</a>`:"";
-    return `<div class="evrow ${it.bucket}" data-vacid="${v.id}">
+    const mu=safeUrl(ev.meetingUrl);
+    const join=mu?`<a class="join" href="${esc(mu)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Join ↗</a>`:"";
+    return `<div class="evrow ${it.bucket}" data-vacid="${esc(v.id)}">
       <div class="ev-time"><span class="ev-bucket">${bl}</span>${tl}</div>
       <div class="ev-body">
-        <span class="ev-co">${v.co}</span>
-        <span class="ev-title">${eventTitle(ev)}</span>
+        <span class="ev-co">${esc(v.co)}</span>
+        <span class="ev-title">${esc(eventTitle(ev))}</span>
         <span class="ev-meta">${kindL}${dur}${via}</span>
       </div>
       <div class="ev-actions">${join}</div>
@@ -1060,21 +1102,24 @@ function renderCardEvents(v){
     const dur=ev.durationMin?`${ev.durationMin}min`:"";
     const via=ev.via||"";
     const kindL=EKMAP[ev.kind]?.l||"";
-    const meta=[kindL,dur,via].filter(Boolean).join(" · ");
-    const url=ev.meetingUrl?`<a class="ec-btn" href="${ev.meetingUrl}" target="_blank" rel="noopener">Join ↗</a>`:"";
+    const meta=[kindL,dur,via].filter(Boolean).map(esc).join(" · ");
+    const mu=safeUrl(ev.meetingUrl);
+    const url=mu?`<a class="ec-btn" href="${esc(mu)}" target="_blank" rel="noopener">Join ↗</a>`:"";
     const done=at && isDone(ev,now);
     const eid=ev.id||("idx-"+i);
-    return `<div class="evcard-row ${done?"done":""}" data-evid="${eid}">
+    const prep=ev.prep?`<details class="prep"><summary>Interview prep</summary><div class="prep-body">${sanitizeRich(ev.prep)}</div></details>`:"";
+    return `<div class="evcard-row ${done?"done":""}" data-evid="${esc(eid)}">
       <div class="ec-main">
         <span class="ec-when">${when}${done?" · done":""}</span>
-        <span class="ec-what">${eventTitle(ev)}</span>
+        <span class="ec-what">${esc(eventTitle(ev))}</span>
         ${meta?`<span class="ec-meta">${meta}</span>`:""}
-        ${ev.notes?`<span class="ec-meta">${ev.notes.replace(/</g,"&lt;")}</span>`:""}
+        ${ev.notes?`<span class="ec-meta">${esc(ev.notes)}</span>`:""}
+        ${prep}
       </div>
       <div class="ec-acts">
         ${url}
-        <button class="ec-btn ev-edit-btn" data-vacid="${v.id}" data-evid="${eid}">Edit</button>
-        <button class="ec-btn ev-del-btn" data-vacid="${v.id}" data-evid="${eid}">Delete</button>
+        <button class="ec-btn ev-edit-btn" data-vacid="${esc(v.id)}" data-evid="${esc(eid)}">Edit</button>
+        <button class="ec-btn ev-del-btn" data-vacid="${esc(v.id)}" data-evid="${esc(eid)}">Delete</button>
       </div>
     </div>`;
   }).join("");
@@ -1165,44 +1210,45 @@ function card(v){
   const un=v.userNotes||"";
   const cv=v.cv;
   const hasSS=v.ss&&typeof v.ss.tech==="number";
-  return `<article class="vac ${v.status==='disliked'?'is-disliked':''}" data-id="${v.id}" style="border-left-color:${st.c}">
+  const url=safeUrl(v.url);
+  return `<article class="vac ${v.status==='disliked'?'is-disliked':''}" data-id="${esc(v.id)}" style="border-left-color:${st.c}">
     <div class="vac-top">
-      <div class="scorebox"><div class="score" style="color:${scoreColor(v.score)}">${v.score==null?"—":v.score}</div><div class="scorelbl">score</div></div>
+      <div class="scorebox"><div class="score" style="color:${scoreColor(v.score)}">${v.score==null?"—":esc(v.score)}</div><div class="scorelbl">score</div></div>
       <div class="head">
-        <div class="toprow"><span class="plat ${v.platform}">${v.platform}</span><span class="co">${v.co}</span></div>
-        <h2><a href="${v.url}" target="_blank" rel="noopener">${v.role} ↗</a></h2>
+        <div class="toprow"><span class="plat ${esc(v.platform)}">${esc(v.platform)}</span><span class="co">${esc(v.co)}</span></div>
+        <h2><a href="${esc(url)}" target="_blank" rel="noopener">${esc(v.role)} ↗</a></h2>
         <div class="meta">
           ${v.isNew?'<span class="tag new">★ NEW</span>':""}
-          <span class="tag">${v.loc||""}</span>
-          <span class="tag sal">${v.salary||"—"}</span>
+          <span class="tag">${esc(v.loc||"")}</span>
+          <span class="tag sal">${esc(v.salary||"—")}</span>
           ${v.voice?'<span class="tag voice">◉ VOICE — use Voice CV</span>':""}
         </div>
       </div>
       <div class="ctrlcol">
         <div class="stbadge" style="background:${st.c};color:#0c0b0a">${st.l.toUpperCase()}</div>
-        <select class="statussel" data-id="${v.id}">${sel}</select>
-        ${v.chat?`<a class="chatlink" href="${v.chat}" target="_blank" rel="noopener">Open HR chat ↗</a>`:""}
-        ${v.status!=='disliked'?`<button class="nope-btn" data-id="${v.id}" title="Mark as personally disliked — hidden from default view">✕ Nope</button>`:""}
+        <select class="statussel" data-id="${esc(v.id)}">${sel}</select>
+        ${v.chat?`<a class="chatlink" href="${esc(safeUrl(v.chat))}" target="_blank" rel="noopener">Open HR chat ↗</a>`:""}
+        ${v.status!=='disliked'?`<button class="nope-btn" data-id="${esc(v.id)}" title="Mark as personally disliked — hidden from default view">✕ Nope</button>`:""}
       </div>
     </div>
     ${hasSS?`<div class="subscores">${SS_KEYS.map(([k,l])=>ssCell(k,l,v.ss[k])).join("")}</div>`:""}
-    ${v.statusDetail?`<div class="statusdetail">${v.statusDetail}</div>`:""}
+    ${v.statusDetail?`<div class="statusdetail">${sanitizeRich(v.statusDetail)}</div>`:""}
     ${renderCardEvents(v)}
     <details><summary>Assessment</summary><div class="dbody">
       <div class="cols">
-        <div class="pm plus"><h4>Pluses</h4><ul>${(v.plus||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>
-        <div class="pm minus"><h4>Minuses</h4><ul>${(v.minus||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div class="pm plus"><h4>Pluses</h4><ul>${(v.plus||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="pm minus"><h4>Minuses</h4><ul>${(v.minus||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
       </div>
-      ${v.summary?`<div class="summary-line"><span class="lbl">What you'd do</span>${v.summary}</div>`:""}
+      ${v.summary?`<div class="summary-line"><span class="lbl">What you'd do</span>${esc(v.summary)}</div>`:""}
     </div></details>
     ${cv?`<details><summary>CV tailoring</summary><div class="dbody">
-      <div class="cvrow"><span class="cvtag var">CV: ${cv.variant}</span><span class="cvtag ${cv.verdict}">${cv.verdict==="asis"?"SEND AS-IS":cv.verdict==="light"?"LIGHT TWEAK":"REAL TAILOR"}</span></div>
-      <ul class="changes">${cv.changes.map(c=>`<li class="${c.t||""}">${c.x}</li>`).join("")}</ul>
-      ${cv.snippet?`<div class="snippet"><div class="sh"><span>${cv.snippet.label}</span><span class="cp" data-copy="${encodeURIComponent(cv.snippet.text)}">copy ⧉</span></div><pre>${cv.snippet.text}</pre></div>`:""}
+      <div class="cvrow"><span class="cvtag var">CV: ${esc(cv.variant)}</span><span class="cvtag ${esc(cv.verdict)}">${cv.verdict==="asis"?"SEND AS-IS":cv.verdict==="light"?"LIGHT TWEAK":"REAL TAILOR"}</span></div>
+      <ul class="changes">${(cv.changes||[]).map(c=>`<li class="${esc(c.t||"")}">${esc(c.x)}</li>`).join("")}</ul>
+      ${cv.snippet?`<div class="snippet"><div class="sh"><span>${esc(cv.snippet.label)}</span><span class="cp" data-copy="${encodeURIComponent(cv.snippet.text)}">copy ⧉</span></div><pre>${esc(cv.snippet.text)}</pre></div>`:""}
     </div></details>`:""}
-    ${(v.altLinks&&v.altLinks.length)?`<details><summary>Other sources<span class="al-count">${v.altLinks.length} link${v.altLinks.length===1?"":"s"}</span></summary><div class="dbody"><div class="altlinks">${v.altLinks.map(a=>{const plat=a.platform||"Other"; const lbl=a.label||plat; let host=""; try{host=new URL(a.url).hostname.replace(/^www\./,"");}catch(e){host=a.url;} return `<a class="altlink ${plat}" href="${a.url}" target="_blank" rel="noopener"><span class="albl"><span>${lbl}</span><span>↗</span></span><span class="altdomain">${host}</span></a>`;}).join("")}</div></div></details>`:""}
-    ${v.note?`<details><summary>DOU application note</summary><div class="dbody"><div class="noteblock"><div class="sh"><span>paste into “Напишіть трохи про себе…”</span><span class="cp" data-copy="${encodeURIComponent(v.note)}">copy ⧉</span></div><pre>${v.note}</pre></div></div></details>`:""}
-    <details><summary>My notes</summary><div class="dbody"><textarea class="mynotes" data-id="${v.id}" placeholder="Your private notes — interview prep, follow-up dates, contacts…">${un}</textarea></div></details>
+    ${(v.altLinks&&v.altLinks.length)?`<details><summary>Other sources<span class="al-count">${v.altLinks.length} link${v.altLinks.length===1?"":"s"}</span></summary><div class="dbody"><div class="altlinks">${v.altLinks.map(a=>{const plat=a.platform||"Other"; const lbl=a.label||plat; const au=safeUrl(a.url); let host=""; try{host=new URL(a.url).hostname.replace(/^www\./,"");}catch(e){host=String(a.url||"");} return `<a class="altlink ${esc(plat)}" href="${esc(au)}" target="_blank" rel="noopener"><span class="albl"><span>${esc(lbl)}</span><span>↗</span></span><span class="altdomain">${esc(host)}</span></a>`;}).join("")}</div></div></details>`:""}
+    ${v.note?`<details><summary>DOU application note</summary><div class="dbody"><div class="noteblock"><div class="sh"><span>paste into “Напишіть трохи про себе…”</span><span class="cp" data-copy="${encodeURIComponent(v.note)}">copy ⧉</span></div><pre>${esc(v.note)}</pre></div></div></details>`:""}
+    <details><summary>My notes</summary><div class="dbody"><textarea class="mynotes" data-id="${esc(v.id)}" placeholder="Your private notes — interview prep, follow-up dates, contacts…">${esc(un)}</textarea></div></details>
   </article>`;
 }
 
