@@ -2,8 +2,8 @@
   "name": "job-search-hq",
   "version": "0.1.0",
   "description": "Agent-maintained job-search CRM — skills to ingest, score, status-track, prep for interviews, and write cover letters, over a single JSON board + static HTML viewer.",
-  "author": { "name": "maksym-spacestep" },
-  "homepage": "https://github.com/maksym-spacestep/job-search-hq",
+  "author": { "name": "Maksym Ilin" },
+  "homepage": "https://github.com/miracle-aligner/job-search-hq",
   "license": "MIT",
   "keywords": ["job-search", "crm", "skills", "claude-code", "agent"]
 }
