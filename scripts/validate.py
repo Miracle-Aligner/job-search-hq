@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 from board import normalize, vacancies_of
+from config_util import load_config
 from schema_check import validate as schema_validate
 from score import compute_tier
 
@@ -40,6 +41,12 @@ def validate_document(doc: dict, schema: dict | None = None) -> tuple[list[str],
     errors: list[str] = list(schema_validate(doc, schema))
     warnings: list[str] = []
 
+    # Platform allow-list lives in config/platforms.json (the schema treats
+    # `platform` as a free string so adding a platform is a one-file edit).
+    plats = load_config().get("platforms") or []
+    allowed_platforms = {p["name"] for p in plats if isinstance(p, dict) and p.get("name")} \
+        or {"DOU", "LinkedIn", "Djinni", "Other"}
+
     seen_ids: set = set()
     for i, v in enumerate(vacancies_of(doc)):
         if not isinstance(v, dict):
@@ -49,6 +56,9 @@ def validate_document(doc: dict, schema: dict | None = None) -> tuple[list[str],
         if vid in seen_ids:
             errors.append(f"{loc}: duplicate id")
         seen_ids.add(vid)
+        plat = v.get("platform")
+        if plat is not None and plat not in allowed_platforms:
+            errors.append(f"{loc}: platform {plat!r} not in config/platforms.json")
         if v.get("score") is not None and "ss" not in v:
             errors.append(f"{loc}: has `score` but no `ss` sub-scores")
         score, tier = v.get("score"), v.get("tier")

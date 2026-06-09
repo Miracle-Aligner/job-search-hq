@@ -1,0 +1,6 @@
+[
+  { "name": "DOU",      "color": "var(--gold)" },
+  { "name": "LinkedIn", "color": "var(--blue)" },
+  { "name": "Djinni",   "color": "var(--green)" },
+  { "name": "Other",    "color": "var(--ink-dim)" }
+]

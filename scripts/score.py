@@ -18,30 +18,36 @@ import sys
 from pathlib import Path
 
 from board import load_board, save_board, vacancies_of
+from config_util import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = ROOT / "data" / "vacancies.json"
 
-# Current rubric weights (sum to 0.95 → max attainable score 95).
-# docs/rubric.md is the canonical explanation.
-WEIGHTS: dict[str, float] = {
-    "tech":    0.35,
-    "comp":    0.20,
-    "level":   0.15,
-    "company": 0.15,
-    "appeal":  0.10,
-}
-
-# Tier label paired with the *minimum* score that earns it. Order matters
-# (highest first). Anything below the last threshold is "X".
-TIERS: list[tuple[str, int]] = [
-    ("S", 85),
-    ("A", 75),
-    ("B", 65),
-    ("C", 55),
+# The rubric is config-driven: config/scoring.json is the source of truth.
+# These defaults (used if the file is absent) match the committed config —
+# weights sum to 0.95, so the max attainable score is 95. See docs/rubric.md.
+_DEFAULT_AXES = [
+    {"key": "tech",    "label": "Tech fit", "weight": 0.35},
+    {"key": "comp",    "label": "Pay",      "weight": 0.20},
+    {"key": "level",   "label": "Level",    "weight": 0.15},
+    {"key": "company", "label": "Company",  "weight": 0.15},
+    {"key": "appeal",  "label": "Appeal",   "weight": 0.10},
 ]
+_DEFAULT_TIERS = [("S", 85), ("A", 75), ("B", 65), ("C", 55)]
 
-RISK_RANGE = 5
+
+def _load_scoring():
+    cfg = load_config().get("scoring") or {}
+    axes = cfg.get("axes") or _DEFAULT_AXES
+    weights = {a["key"]: a["weight"] for a in axes}
+    tiers_cfg = cfg.get("tiers")
+    tiers = (sorted(((t["label"], t["min"]) for t in tiers_cfg), key=lambda x: -x[1])
+             if tiers_cfg else list(_DEFAULT_TIERS))
+    return axes, weights, tiers, cfg.get("riskRange", 5), cfg.get("fallbackTier", "X")
+
+
+# Module-level so the CLI and importers share one resolved config per process.
+AXES, WEIGHTS, TIERS, RISK_RANGE, FALLBACK_TIER = _load_scoring()
 
 
 def compute_score(
@@ -63,7 +69,7 @@ def compute_tier(score: int) -> str:
     for tier, threshold in TIERS:
         if score >= threshold:
             return tier
-    return "X"
+    return FALLBACK_TIER
 
 
 def _cmd_compute(args: argparse.Namespace) -> int:

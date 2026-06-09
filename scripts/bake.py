@@ -98,7 +98,9 @@ def main(argv: list[str] | None = None) -> int:
 
     config_injected = False
     if CONFIG_BLOCK_RE.search(html) is not None:
-        cfg = load_config(local=args.local)
+        full = load_config(local=args.local)
+        # Inject only UI-relevant config; `sources` is for the skills, not the viewer.
+        cfg = {k: full[k] for k in ("app", "scoring", "platforms") if k in full}
         html = CONFIG_BLOCK_RE.sub(lambda _: _render_config_block(cfg), html)
         config_injected = True
 

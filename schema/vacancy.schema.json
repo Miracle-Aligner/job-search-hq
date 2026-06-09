@@ -20,7 +20,7 @@
         "co": { "type": "string" },
         "role": { "type": "string" },
         "url": { "type": "string" },
-        "platform": { "enum": ["DOU", "LinkedIn", "Djinni", "Other"] },
+        "platform": { "type": "string", "minLength": 1 },
         "status": {
           "enum": ["to_apply", "applied", "hr_screen", "tech_interview", "final", "offer", "rejected", "closed", "watch", "disliked"]
         },

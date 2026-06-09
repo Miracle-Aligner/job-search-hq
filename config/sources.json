@@ -1,0 +1,33 @@
+{
+  "crossLink": true,
+  "sources": [
+    {
+      "name": "DOU",
+      "platform": "DOU",
+      "auth": false,
+      "enabled": true,
+      "urls": [
+        "https://jobs.dou.ua/vacancies/?category=AI%2FML&exp=1-3",
+        "https://jobs.dou.ua/vacancies/?category=AI%2FML&exp=3-5"
+      ],
+      "filters": { "categories": ["AI/ML"], "expRange": ["1-3", "3-5"] }
+    },
+    {
+      "name": "Djinni",
+      "platform": "Djinni",
+      "auth": true,
+      "enabled": true,
+      "urls": ["https://djinni.co/my/dashboard/"],
+      "filters": {}
+    },
+    {
+      "name": "LinkedIn",
+      "platform": "LinkedIn",
+      "auth": true,
+      "enabled": true,
+      "urls": ["https://www.linkedin.com/jobs/collections/recommended"],
+      "filters": {}
+    }
+  ],
+  "titleNoise": "(Creator|Animator|Motion|Designer|SMM|Marketing|Teacher|Labeling|Product Manager|Project Manager|Business Analyst|\\bAnalyst\\b|Recruiter|Drone|Embedded|Website|Copywriter|Content|Computer Vision|\\bCV Engineer\\b|\\bVision\\b|Operator|artist|Art Director|Robotics|UAV|SEO|Sourcer|Lead Generation|Vibe|No-code|Sales|QA|Manager|Director|Annotator|Data Entry|Solutions Architect|Trainer|Product Owner|Lawyer|Consultant|Sales Engineer|Solutions Engineer)"
+}

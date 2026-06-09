@@ -14,6 +14,12 @@ Pull fresh AI/ML roles from three sources and ingest the new ones.
 
 ## Sources
 
+Sources live in [`config/sources.json`](../../../config/sources.json) — walk every
+entry with `"enabled": true`, in order, using its `urls[]`. Edit that file to add,
+remove, disable, or repoint a source; **no skill change needed**. Selectors stay
+here (sites rotate class names); config holds only the stable bits. The table
+below mirrors the shipped defaults.
+
 | Source   | URL                                                                                  | Auth?   |
 | -------- | ------------------------------------------------------------------------------------ | ------- |
 | DOU      | `https://jobs.dou.ua/vacancies/?category=AI%2FML&exp=1-3`                            | no      |
@@ -107,7 +113,8 @@ and walk up to the parent `<li>`.
 
 ## Title-noise filter
 
-Drop these from any source before assessment:
+The canonical list is the `titleNoise` regex in `config/sources.json`
+(case-insensitive) — edit it there to tune filtering. The shipped default:
 
 ```
 /(Creator|Animator|Motion|Designer|SMM|Marketing|Teacher|Labeling|Product Manager|
@@ -144,7 +151,7 @@ Sort the preview by score desc before confirming with the user. Bulk runs (the u
 
 ```bash
 python3 scripts/validate.py
-python3 scripts/bake.py
+python3 scripts/build.py --real   # refresh the gitignored file:// snapshot (never the committed demo)
 ```
 
 ## Output
