@@ -8,7 +8,7 @@
       "url": "https://example.com/jobs/nimbus-robotics-1",
       "platform": "DOU",
       "status": "to_apply",
-      "score": 78,
+      "score": 82,
       "tier": "A",
       "ss": {
         "tech": 88,
@@ -63,8 +63,8 @@
       "url": "https://example.com/jobs/globex-analytics-2",
       "platform": "Djinni",
       "status": "applied",
-      "score": 74,
-      "tier": "B",
+      "score": 78,
+      "tier": "A",
       "ss": {
         "tech": 85,
         "comp": 75,
@@ -101,7 +101,7 @@
       "url": "https://example.com/jobs/initech-cloud-3",
       "platform": "LinkedIn",
       "status": "hr_screen",
-      "score": 68,
+      "score": 71,
       "tier": "B",
       "ss": {
         "tech": 74,
@@ -141,7 +141,7 @@
       "url": "https://example.com/jobs/umbrella-health-ai-4",
       "platform": "DOU",
       "status": "tech_interview",
-      "score": 77,
+      "score": 81,
       "tier": "A",
       "ss": {
         "tech": 86,
@@ -195,8 +195,8 @@
       "url": "https://example.com/jobs/hooli-search-5",
       "platform": "LinkedIn",
       "status": "rejected",
-      "score": 62,
-      "tier": "C",
+      "score": 65,
+      "tier": "B",
       "ss": {
         "tech": 55,
         "comp": 80,
@@ -223,8 +223,8 @@
       "url": "https://example.com/jobs/pied-piper-6",
       "platform": "Djinni",
       "status": "to_apply",
-      "score": 72,
-      "tier": "B",
+      "score": 76,
+      "tier": "A",
       "ss": {
         "tech": 82,
         "comp": 65,
@@ -251,7 +251,7 @@
       "url": "https://example.com/jobs/stark-data-7",
       "platform": "DOU",
       "status": "to_apply",
-      "score": 70,
+      "score": 74,
       "tier": "B",
       "ss": {
         "tech": 80,
@@ -286,7 +286,7 @@
       "url": "https://example.com/jobs/wonka-labs-8",
       "platform": "Djinni",
       "status": "watch",
-      "score": 68,
+      "score": 71,
       "tier": "B",
       "ss": {
         "tech": 76,
@@ -314,7 +314,7 @@
       "url": "https://example.com/jobs/cyberdyne-9",
       "platform": "LinkedIn",
       "status": "disliked",
-      "score": 51,
+      "score": 53,
       "tier": "X",
       "ss": {
         "tech": 40,
@@ -341,7 +341,7 @@
       "url": "https://example.com/jobs/acme-ai-10",
       "platform": "DOU",
       "status": "to_apply",
-      "score": 76,
+      "score": 80,
       "tier": "A",
       "ss": {
         "tech": 88,
@@ -378,8 +378,8 @@
       "url": "https://example.com/jobs/soylent-systems-11",
       "platform": "LinkedIn",
       "status": "to_apply",
-      "score": 73,
-      "tier": "B",
+      "score": 77,
+      "tier": "A",
       "ss": {
         "tech": 78,
         "comp": 82,
@@ -405,7 +405,7 @@
       "url": "https://example.com/jobs/tyrell-corp-12",
       "platform": "Djinni",
       "status": "applied",
-      "score": 76,
+      "score": 79,
       "tier": "A",
       "ss": {
         "tech": 84,
@@ -433,7 +433,7 @@
       "url": "https://example.com/jobs/massive-dynamic-13",
       "platform": "LinkedIn",
       "status": "to_apply",
-      "score": 60,
+      "score": 63,
       "tier": "C",
       "ss": {
         "tech": 52,
@@ -460,8 +460,8 @@
       "url": "https://example.com/jobs/aperture-science-14",
       "platform": "DOU",
       "status": "to_apply",
-      "score": 74,
-      "tier": "B",
+      "score": 78,
+      "tier": "A",
       "ss": {
         "tech": 87,
         "comp": 68,
@@ -497,8 +497,8 @@
       "url": "https://example.com/jobs/black-mesa-15",
       "platform": "Djinni",
       "status": "to_apply",
-      "score": 73,
-      "tier": "B",
+      "score": 78,
+      "tier": "A",
       "ss": {
         "tech": 83,
         "comp": 72,
@@ -523,8 +523,8 @@
       "url": "https://example.com/jobs/vandelay-industries-16",
       "platform": "Other",
       "status": "closed",
-      "score": 64,
-      "tier": "C",
+      "score": 67,
+      "tier": "B",
       "ss": {
         "tech": 70,
         "comp": 66,
@@ -550,8 +550,8 @@
       "url": "https://example.com/jobs/gringotts-data-17",
       "platform": "LinkedIn",
       "status": "to_apply",
-      "score": 64,
-      "tier": "C",
+      "score": 66,
+      "tier": "B",
       "ss": {
         "tech": 60,
         "comp": 74,
@@ -576,7 +576,7 @@
       "url": "https://example.com/jobs/oscorp-18",
       "platform": "Djinni",
       "status": "final",
-      "score": 77,
+      "score": 81,
       "tier": "A",
       "ss": {
         "tech": 85,
@@ -614,7 +614,7 @@
       "url": "https://example.com/jobs/wernham-hogg-ai-19",
       "platform": "DOU",
       "status": "watch",
-      "score": 61,
+      "score": 64,
       "tier": "C",
       "ss": {
         "tech": 66,
@@ -641,8 +641,8 @@
       "url": "https://example.com/jobs/monsters-inc-labs-20",
       "platform": "Djinni",
       "status": "to_apply",
-      "score": 74,
-      "tier": "B",
+      "score": 78,
+      "tier": "A",
       "ss": {
         "tech": 84,
         "comp": 70,
@@ -677,8 +677,8 @@
       "url": "https://example.com/jobs/hooli-xyz-21",
       "platform": "LinkedIn",
       "status": "to_apply",
-      "score": 64,
-      "tier": "C",
+      "score": 67,
+      "tier": "B",
       "ss": {
         "tech": 58,
         "comp": 84,
@@ -704,8 +704,8 @@
       "url": "https://example.com/jobs/initrode-22",
       "platform": "DOU",
       "status": "to_apply",
-      "score": 62,
-      "tier": "C",
+      "score": 66,
+      "tier": "B",
       "ss": {
         "tech": 72,
         "comp": 58,

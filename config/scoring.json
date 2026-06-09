@@ -4,7 +4,7 @@
     { "key": "comp",    "label": "Pay",      "weight": 0.20 },
     { "key": "level",   "label": "Level",    "weight": 0.15 },
     { "key": "company", "label": "Company",  "weight": 0.15 },
-    { "key": "appeal",  "label": "Appeal",   "weight": 0.10 }
+    { "key": "appeal",  "label": "Appeal",   "weight": 0.15 }
   ],
   "tiers": [
     { "label": "S", "min": 85 },

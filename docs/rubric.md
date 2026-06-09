@@ -36,11 +36,11 @@ Tech fit  35%
 Pay       20%
 Level     15%
 Company   15%
-Appeal    10%
+Appeal    15%
 ```
 
-The axis weights sum to **0.95**, so the maximum attainable `score` is
-95 and the tier thresholds below are calibrated against that.
+The axis weights sum to **1.00**, so the maximum attainable `score` is
+100 and the tier thresholds below are calibrated against that.
 
 ## Risk adjustment (optional, ±5)
 
@@ -65,5 +65,5 @@ Tier is derived from score — never hand-set on new entries. Run
 
 ```bash
 $ python3 scripts/score.py compute 95 90 90 90 90
-score=87 tier=S
+score=92 tier=S
 ```

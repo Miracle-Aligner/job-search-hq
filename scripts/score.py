@@ -25,13 +25,13 @@ JSON_PATH = ROOT / "data" / "vacancies.json"
 
 # The rubric is config-driven: config/scoring.json is the source of truth.
 # These defaults (used if the file is absent) match the committed config —
-# weights sum to 0.95, so the max attainable score is 95. See docs/rubric.md.
+# weights sum to 1.0, so the max attainable score is 100. See docs/rubric.md.
 _DEFAULT_AXES = [
     {"key": "tech",    "label": "Tech fit", "weight": 0.35},
     {"key": "comp",    "label": "Pay",      "weight": 0.20},
     {"key": "level",   "label": "Level",    "weight": 0.15},
     {"key": "company", "label": "Company",  "weight": 0.15},
-    {"key": "appeal",  "label": "Appeal",   "weight": 0.10},
+    {"key": "appeal",  "label": "Appeal",   "weight": 0.15},
 ]
 _DEFAULT_TIERS = [("S", 85), ("A", 75), ("B", 65), ("C", 55)]
 
